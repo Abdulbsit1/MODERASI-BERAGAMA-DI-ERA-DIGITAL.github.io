@@ -1,0 +1,2896 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis & Materi Moderasi Beragama di Era Digital - Kelompok 4</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tone.js untuk efek suara interaksi halus tanpa URL eksternal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Canvas Confetti untuk perayaan hasil akhir -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        amber: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes pulsePop {
+            0% { transform: scale(0.4); opacity: 0; }
+            50% { transform: scale(1.15); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeInSlideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes rippleRing {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+
+        @keyframes bonusFloat {
+            0% { opacity: 0; transform: translateY(6px) scale(0.9); }
+            25% { opacity: 1; transform: translateY(0) scale(1.05); }
+            80% { opacity: 1; transform: translateY(-4px) scale(1); }
+            100% { opacity: 0; transform: translateY(-12px) scale(0.95); }
+        }
+
+        .animate-countdown {
+            animation: pulsePop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-screen {
+            animation: fadeInSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .ripple-ring {
+            animation: rippleRing 1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+
+        .animate-bonus {
+            animation: bonusFloat 1.5s ease-out forwards;
+        }
+
+        .bg-harmony-pattern {
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(5, 150, 105, 0.06) 0px, transparent 50%);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-harmony-pattern text-slate-800 min-h-screen flex flex-col justify-between antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- Header / Top Bar Minimalis -->
+    <header class="w-full py-4 px-4 sm:px-8 border-b border-slate-200/70 bg-white/80 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="goToHome()">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center text-white shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-slate-800 text-sm sm:text-base tracking-tight block leading-none">KUIS PANCASILA</span>
+                    <span class="text-[11px] font-medium text-emerald-700">Edukasi Kerukunan & Literasi Digital</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="soundToggleBtn" onclick="toggleSound()" title="Suara Efek" class="p-2 rounded-xl text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500/40" aria-label="Toggle Suara">
+                    <svg id="soundOnIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                    </svg>
+                    <svg id="soundOffIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path>
+                    </svg>
+                </button>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200/80">
+                    Kelompok 4
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6 md:p-8">
+        <div class="w-full max-w-3xl">
+
+            <!-- =========================================================
+                 1. HALAMAN AWAL (LANDING / START SCREEN)
+            ========================================================== -->
+            <section id="startScreen" class="animate-screen bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+                <div class="bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-800 p-6 sm:p-10 text-white relative overflow-hidden">
+                    <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/5 blur-xl pointer-events-none"></div>
+                    <div class="absolute -left-10 -bottom-16 w-40 h-40 rounded-full bg-amber-400/10 blur-xl pointer-events-none"></div>
+
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-amber-200 text-xs font-semibold tracking-wide uppercase mb-4">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            Edukasi & Kuis Interaktif
+                        </div>
+
+                        <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
+                            Moderasi Beragama di Era Digital
+                        </h1>
+                        <p class="text-emerald-100 text-sm sm:text-base leading-relaxed max-w-2xl">
+                            Pelajari materi esensial kerukunan beragama di dunia siber, lalu uji wawasan Anda lewat Mode Kuis Klasik, Mode Dino, atau Mode Pesawat Serang dengan 10 soal pilihan ganda!
+                        </p>
+
+                        <div class="grid grid-cols-3 gap-3 mt-6 pt-6 border-t border-white/15">
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3 text-center">
+                                <div class="text-lg sm:text-xl font-display font-bold text-amber-300">3 Mode</div>
+                                <div class="text-[11px] sm:text-xs text-emerald-100">Kuis, Dino & Pesawat</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3 text-center">
+                                <div class="text-lg sm:text-xl font-display font-bold text-amber-300">10 Soal</div>
+                                <div class="text-[11px] sm:text-xs text-emerald-100">Pilihan Ganda</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3 text-center">
+                                <div class="text-lg sm:text-xl font-display font-bold text-amber-300">Maks 100</div>
+                                <div class="text-[11px] sm:text-xs text-emerald-100">Skor Evaluasi</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-10">
+                    <!-- Kartu Anggota Kelompok 4 -->
+                    <div class="bg-gradient-to-b from-amber-50/80 to-emerald-50/40 rounded-2xl p-5 sm:p-6 border border-amber-200/70 mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2.5">
+
+                                </div>
+
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <!-- Tombol Aksi Utama: Pelajari Materi & Pilih Mode -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <button onclick="showMaterialScreen()" class="flex items-center justify-center gap-2.5 bg-slate-100 hover:bg-slate-200/80 active:scale-[0.99] text-slate-800 font-display font-bold text-sm sm:text-base py-4 px-6 rounded-2xl transition-all cursor-pointer border border-slate-200">
+                            <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                            <span>Pelajari Materi Ringkas</span>
+                        </button>
+
+                        <button onclick="showModeScreen()" class="group flex items-center justify-center gap-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-[0.99] text-white font-display font-bold text-sm sm:text-base py-4 px-6 rounded-2xl shadow-lg shadow-emerald-600/25 transition-all cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                            </svg>
+                            <span>Pilih Mode</span>
+                            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- =========================================================
+                 1B. HALAMAN PILIH MODE (MODE SELECTION SCREEN)
+            ========================================================== -->
+            <section id="modeScreen" class="hidden animate-screen bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+                <div class="bg-gradient-to-br from-emerald-800 to-teal-900 p-6 sm:p-8 text-white flex items-center justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-semibold uppercase tracking-wider mb-2">
+                            Pilihan Permainan
+                        </span>
+                        <h2 class="font-display text-xl sm:text-2xl font-extrabold">
+                            Pilih Mode Evaluasi
+                        </h2>
+                    </div>
+                    <button onclick="goToHome()" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors" title="Tutup">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <p class="text-slate-600 text-xs sm:text-sm mb-5">
+                        Silakan pilih mode yang ingin Anda mainkan untuk menguji pemahaman materi Moderasi Beragama di Era Digital:
+                    </p>
+
+                    <div class="space-y-4">
+                        <!-- Opsi 1: Mode Kuis -->
+                        <button onclick="startCountdown('quiz')" class="w-full text-left group p-5 rounded-2xl border-2 border-emerald-200 bg-gradient-to-r from-emerald-50/70 to-teal-50/40 hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-600/10 transition-all cursor-pointer flex items-center justify-between gap-4">
+                            <div class="flex items-start sm:items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-md">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                                        <h3 class="font-display font-bold text-slate-800 text-base sm:text-lg group-hover:text-emerald-800 transition-colors">
+                                            Mode Kuis
+                                        </h3>
+                                        <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-semibold text-[11px]">
+                                            10 Soal 
+                                        </span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                        Jawab 10 soal pilihan ganda secara berurutan dengan batas waktu 10 detik per soal dan bonus +5 detik tiap jawaban benar.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 group-hover:translate-x-1 transition-transform">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </div>
+                        </button>
+
+                        <!-- Opsi 2: Mode Dino -->
+                        <button onclick="startCountdown('dino')" class="w-full text-left group p-5 rounded-2xl border-2 border-amber-300 bg-gradient-to-r from-amber-50/90 to-orange-50/50 hover:border-amber-500 hover:shadow-lg hover:shadow-amber-600/15 transition-all cursor-pointer flex items-center justify-between gap-4">
+                            <div class="flex items-start sm:items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shrink-0 shadow-md text-2xl">
+                                    🦖
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                                        <h3 class="font-display font-bold text-slate-800 text-base sm:text-lg group-hover:text-amber-800 transition-colors">
+                                            Mode Dino
+                                        </h3>
+                                        <span class="px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-900 font-semibold text-[11px]">
+                                            10 Soal • 3 Nyawa
+                                        </span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                        Dino akan berlari secara real-time untuk melewati kaktus sehingga menuju ke rambu pos & menjawab 10 soal! Kebal 3 detik hanya aktif saat nyawa berkurang.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 group-hover:translate-x-1 transition-transform">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </div>
+                        </button>
+
+                        <!-- Opsi 3: Mode Pesawat Serang -->
+                        <button onclick="startCountdown('plane')" class="w-full text-left group p-5 rounded-2xl border-2 border-sky-300 bg-gradient-to-r from-sky-50/90 to-indigo-50/60 hover:border-sky-500 hover:shadow-lg hover:shadow-sky-600/15 transition-all cursor-pointer flex items-center justify-between gap-4">
+                            <div class="flex items-start sm:items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-600 to-indigo-700 text-white flex items-center justify-center shrink-0 shadow-md text-2xl">
+                                    ✈️
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                                        <h3 class="font-display font-bold text-slate-800 text-base sm:text-lg group-hover:text-sky-900 transition-colors">
+                                            Mode Pesawat Serang
+                                        </h3>
+                                        <span class="px-2 py-0.5 rounded-md bg-sky-200/80 text-sky-950 font-semibold text-[11px]">
+                                            10 Soal • 3 Nyawa
+                                        </span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                       Jika jawab 10 soal Benar maka pesawat menyerang hingga pesawat musuh meledak (muncul lagi saat ganti soal) dan jika salah maka pesawat musuh menyerang pesawat Anda (-1 nyawa & kebal 3 detik).
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0 group-hover:translate-x-1 transition-transform">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-4 sm:p-6 bg-slate-50 border-t border-slate-200/80 flex items-center justify-between">
+                    <button onclick="goToHome()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 font-display font-semibold text-slate-700 text-xs sm:text-sm transition-colors cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        <span>Kembali ke Beranda</span>
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- =========================================================
+                 2. HALAMAN MATERI RINGKAS (MATERI LAMA + TAMBAHAN MATERI BARU)
+            ========================================================== -->
+            <section id="materialScreen" class="hidden animate-screen bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+                <div class="bg-gradient-to-br from-emerald-800 to-teal-900 p-6 sm:p-8 text-white flex items-center justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-semibold uppercase tracking-wider mb-2">
+                            Ringkasan Materi Esensial (Diperkaya)
+                        </span>
+                        <h2 class="font-display text-xl sm:text-2xl font-extrabold">
+                            Pilar & Etika Moderasi Beragama di Era Digital
+                        </h2>
+                    </div>
+                    <button onclick="goToHome()" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6 max-h-[62vh] overflow-y-auto">
+                    <!-- Poin 1: Konsep Dasar -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">1</div>
+                            <h3 class="font-display font-bold text-slate-800 text-base">Konsep Dasar Moderasi Beragama (Wasathiyah)</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pl-11">
+                           Moderasi beragama adalah cara pandang, sikap, dan perilaku dalam menjalankan ajaran agama dengan mengambil jalan tengah (wasathiyah), yaitu bersikap adil dan seimbang tanpa berlebihan atau ekstrem (ekstrem kanan maupun ekstrem kiri).
+                        </p>
+                    </div>
+
+                    <!-- Poin 2: Empat Indikator Utama -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">2</div>
+                            <h3 class="font-display font-bold text-slate-800 text-base">4 Indikator Utama Moderasi Beragama</h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pl-0 sm:pl-11">
+                            <div class="bg-white p-3 rounded-xl border border-slate-200/60 shadow-sm">
+                                <span class="font-bold text-emerald-700 text-xs block mb-1">🏛️ Komitmen Kebangsaan</span>
+                                <span class="text-xs text-slate-600">Penerimaan terhadap Pancasila, UUD 1945, dan keutuhan NKRI sebagai konsensus bernegara.</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200/60 shadow-sm">
+                                <span class="font-bold text-emerald-700 text-xs block mb-1">🤝 Toleransi</span>
+                                <span class="text-xs text-slate-600">Saling menghargai perbedaan keyakinan, hak beribadah, dan ekspresi umat beragama lain.</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200/60 shadow-sm">
+                                <span class="font-bold text-emerald-700 text-xs block mb-1">🛡️ Anti-Kekerasan</span>
+                                <span class="text-xs text-slate-600">Menolak segala bentuk kekerasan fisik, verbal, perundungan siber (cyberbullying), maupun ujaran kebencian.</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200/60 shadow-sm">
+                                <span class="font-bold text-emerald-700 text-xs block mb-1">🌍 Akomodatif terhadap Tradisi</span>
+                                <span class="text-xs text-slate-600">Ramah dan menerima budaya serta kearifan lokal asalkan tidak bertentangan dengan pokok ajaran agama.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Poin 3: Tantangan & Etika di Era Digital -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">3</div>
+                            <h3 class="font-display font-bold text-slate-800 text-base">Tantangan & Etika di Ruang Digital</h3>
+                        </div>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 pl-11 list-disc">
+                            <li><strong class="text-slate-800">Tabayyun (Verifikasi Fakta):</strong> Saring terlebih dahulu sebelum sharing untuk mencegah penyebaran hoaks yang berhubungan dengan SARA.</li>
+                            <li><strong class="text-slate-800">Menghindari Echo Chamber:</strong> Jangan terjebak dalam ruang gema yang hanya membenarkan kelompok sendiri dan memusuhi kelompok lain.</li>
+                            <li><strong class="text-slate-800">Kritis pada Potongan Konten:</strong> Hindari video ceramah pendek (shorts/reels) yang dipotong di luar dari konteks aslinya.</li>
+                            <li><strong class="text-slate-800">Peran Generasi Muda:</strong> Membanjiri media sosial dengan narasi perdamaian, konten edukatif, dan sikap inklusif.</li>
+                        </ul>
+                    </div>
+
+                    <!-- TAMBAHAN POIN 4: Adab Berkomentar & Mengelola Perbedaan Tafsir di Medsos -->
+                    <div class="bg-emerald-50/60 rounded-2xl p-5 border border-emerald-200/80">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-8 h-8 rounded-xl bg-teal-700 text-white font-bold text-sm flex items-center justify-center shrink-0">4</div>
+                            <h3 class="font-display font-bold text-slate-800 text-base">Adab Berkomentar & Mengelola Perbedaan Tafsir di Media Sosial</h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pl-0 sm:pl-11">
+                            <div class="bg-white p-3 rounded-xl border border-emerald-200/60 shadow-sm">
+                                <span class="font-bold text-teal-800 text-xs block mb-1">💬 Bahasa Santun & Substantif</span>
+                                <span class="text-xs text-slate-600">Menyampaikan argumen dengan bahasa yang beradab, fokus pada gagasan, serta menghindari sindiran sarkastik atau pelabelan negatif (takfir/labeling).</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-emerald-200/60 shadow-sm">
+                                <span class="font-bold text-teal-800 text-xs block mb-1">📖 Menghormati Variasi Penafsiran</span>
+                                <span class="text-xs text-slate-600">Memahami bahwa perbedaan pandangan teknis atau ijtihadiyah merupakan hal wajar dalam khazanah keagamaan selama tetap berada dalam koridor prinsip dasar.</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-emerald-200/60 shadow-sm">
+                                <span class="font-bold text-teal-800 text-xs block mb-1">⏸️ Menahan Diri dari Perdebatan Kontraproduktif</span>
+                                <span class="text-xs text-slate-600">Tidak meladeni provokasi akun anonim atau "rage bait" yang bertujuan memancing emosi dan memecah belah ruang diskusi daring.</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-emerald-200/60 shadow-sm">
+                                <span class="font-bold text-teal-800 text-xs block mb-1">🔍 Memeriksa Kredibilitas Narasumber</span>
+                                <span class="text-xs text-slate-600">Menilai keilmuan, rekam jejak, dan metodologi penyampai pesan keagamaan di internet agar tidak terjebak otoritas instan.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAMBAHAN POIN 5: Algoritma, Kecerdasan Buatan (AI) & Kolaborasi Digital Lintas Iman -->
+                    <div class="bg-amber-50/60 rounded-2xl p-5 border border-amber-200/80">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-8 h-8 rounded-xl bg-amber-600 text-white font-bold text-sm flex items-center justify-center shrink-0">5</div>
+                            <h3 class="font-display font-bold text-slate-800 text-base">Algoritma, Kecerdasan Buatan (AI) & Kolaborasi Digital Lintas Iman</h3>
+                        </div>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 pl-11 list-disc">
+                            <li><strong class="text-slate-800">Waspada Konten Sintetis & Manipulasi AI:</strong> Deepfake, suara tiruan, atau teks otomatis yang memelintir pernyataan tokoh agama dapat memicu konflik digital; verifikasi melalui kanal resmi menjadi kunci.</li>
+                            <li><strong class="text-slate-800">Mengatur Ulang Kurasi Algoritma:</strong> Secara sadar berinteraksi dengan konten edukatif, lintas perspektif, dan menyejukkan agar feed media sosial tidak didominasi sensasi polarisasi.</li>
+                            <li><strong class="text-slate-800">Dialog & Kolaborasi Kemanusiaan Daring:</strong> Memanfaatkan platform digital untuk kampanye solidaritas sosial, bantuan kemanusiaan, dan proyek kreatif bersama lintas iman.</li>
+                            <li><strong class="text-slate-800">Rekam Jejak Digital yang Menyejukkan:</strong> Menjadikan akun pribadi sebagai ruang berbagi nilai kasih sayang, empati, dan persatuan bangsa yang berkelanjutan.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="p-4 sm:p-6 bg-slate-50 border-t border-slate-200/80 flex items-center justify-between">
+                    <button onclick="goToHome()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 font-display font-semibold text-slate-700 text-xs sm:text-sm transition-colors">
+                        Kembali ke Beranda
+                    </button>
+                    <button onclick="showModeScreen()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-xs sm:text-sm py-2.5 px-6 rounded-xl shadow-md transition-all">
+                        <span>Pilih Mode</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- =========================================================
+                 3. LAYAR HITUNG MUNDUR (COUNTDOWN 3 -> 2 -> 1)
+            ========================================================== -->
+            <section id="countdownScreen" class="hidden bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 p-10 sm:p-16 text-center">
+                <div class="flex flex-col items-center justify-center min-h-[340px]">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-xs sm:text-sm mb-8 border border-emerald-200/70">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span id="countdownSubtitle">Bersiap menghadapi soal pertama...</span>
+                    </span>
+
+                    <div class="relative flex items-center justify-center w-40 h-40 sm:w-48 sm:h-48 my-2">
+                        <div class="absolute inset-0 rounded-full bg-emerald-500/15 ripple-ring"></div>
+                        <div class="absolute inset-3 rounded-full bg-gradient-to-br from-emerald-50 to-amber-50 border-4 border-emerald-500/30 shadow-inner flex items-center justify-center">
+                            <span id="countdownNumber" class="font-display font-extrabold text-7xl sm:text-8xl bg-gradient-to-br from-emerald-700 to-teal-600 bg-clip-text text-transparent select-none">
+                                3
+                            </span>
+                        </div>
+                    </div>
+
+                    <p id="countdownDescription" class="mt-8 text-slate-500 text-sm sm:text-base font-medium max-w-md">
+                        Setiap soal memiliki waktu <strong class="text-slate-700">10 detik</strong>. Jawab dengan benar untuk mendapat <strong class="text-emerald-700">bonus +5 detik</strong>!
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- =========================================================
+                 4A. LAYAR KUIS KLASIK (10 SOAL PILIHAN GANDA + TIMER 10 DETIK)
+            ========================================================== -->
+            <section id="quizScreen" class="hidden animate-screen bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+                <div class="bg-slate-50/90 border-b border-slate-200/80 px-5 py-4 sm:px-8 sm:py-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span id="questionCounter" class="font-display font-bold text-slate-800 text-sm sm:text-base">
+                                Soal 1 dari 10
+                            </span>
+                            <span id="questionCategory" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                                Toleransi Digital
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <!-- Indikator Waktu 10 Detik + Bonus Badge -->
+                            <div class="relative flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-xl border border-slate-200 shadow-sm" id="timerBadge">
+                                <svg id="timerIcon" class="w-4 h-4 text-emerald-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="text-xs font-medium text-slate-500">Waktu:</span>
+                                <span id="questionTimer" class="font-display font-extrabold text-emerald-700 text-sm sm:text-base tabular-nums">10s</span>
+
+                                <!-- Notifikasi Bonus Waktu -->
+                                <span id="bonusTimeToast" class="hidden absolute -top-7 right-0 px-2 py-0.5 rounded-lg bg-emerald-600 text-white font-display font-bold text-[11px] shadow-md whitespace-nowrap pointer-events-none">
+                                    +5s Bonus!
+                                </span>
+                            </div>
+
+                            <!-- Skor -->
+                            <div class="flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-xl border border-amber-200 shadow-sm">
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                                </svg>
+                                <span class="hidden sm:inline text-xs font-medium text-slate-500">Skor:</span>
+                                <span id="liveScore" class="font-display font-extrabold text-emerald-700 text-sm sm:text-base">0</span>
+                                <span class="text-xs text-slate-400">/ 100</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar Soal -->
+                    <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-2">
+                        <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500 ease-out" style="width: 10%;"></div>
+                    </div>
+
+                    <!-- Timer Bar 10 Detik -->
+                    <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
+                        <div id="timerBar" class="h-full bg-emerald-500 rounded-full transition-all duration-1000 linear" style="width: 100%;"></div>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-8">
+                    <h2 id="questionText" class="font-display font-bold text-slate-800 text-lg sm:text-xl leading-relaxed mb-6">
+                        Memuat pertanyaan...
+                    </h2>
+
+                    <div id="optionsContainer" class="space-y-3">
+                        <!-- Diisi secara dinamis oleh JavaScript -->
+                    </div>
+
+                    <div id="feedbackBox" class="hidden mt-6 rounded-2xl p-4 sm:p-5 border transition-all duration-300">
+                        <div class="flex items-start gap-3">
+                            <div id="feedbackIcon" class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5"></div>
+                            <div class="flex-1">
+                                <h3 id="feedbackTitle" class="font-display font-bold text-sm sm:text-base mb-1">Status Jawaban</h3>
+                                <p id="feedbackExplanation" class="text-xs sm:text-sm leading-relaxed text-slate-700">Penjelasan jawaban akan muncul di sini.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="nextBtnContainer" class="hidden mt-6 pt-4 border-t border-slate-100 flex justify-between items-center">
+                        <button onclick="showMaterialScreen()" class="text-xs font-semibold text-emerald-700 hover:underline flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                            <span>Lihat Materi Ringkas</span>
+                        </button>
+                        <button id="nextQuestionBtn" onclick="nextQuestion()" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-display font-bold text-sm sm:text-base py-3 px-6 rounded-xl shadow-md shadow-emerald-600/20 transition-all cursor-pointer">
+                            <span id="nextBtnText">Soal Berikutnya</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- =========================================================
+                 4B. LAYAR MODE DINO (REAL-TIME + 10 SOAL + KEBAL SAAT NYAWA BERKURANG)
+            ========================================================== -->
+            <section id="dinoScreen" class="hidden animate-screen bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+                <!-- Header HUD Dino -->
+                <div class="bg-slate-900 text-white px-5 py-4 sm:px-7 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">🦖</span>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-display font-bold text-sm sm:text-base text-amber-300">MODE DINO RUNNER</span>
+                                <span id="dinoQuestionCounter" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/15 text-emerald-300">
+                                    Pos 1 / 10
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-slate-300">10 Soal • Berlari real-time • Kebal 3.0s saat nyawa berkurang</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                        <!-- Badge Kebal 3 Detik (Hanya muncul saat nyawa berkurang) -->
+                        <div id="dinoInvincibleBadge" class="hidden items-center gap-1.5 bg-cyan-500/20 px-3 py-1.5 rounded-xl border border-cyan-300/60 text-cyan-200 animate-pulse">
+                            <span class="text-xs">🛡️</span>
+                            <span class="text-xs font-display font-bold tabular-nums" id="dinoInvincibleTimer">3.0s</span>
+                        </div>
+
+                        <!-- Nyawa Dino -->
+                        <div class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-xl border border-rose-400/30" title="Nyawa Dino">
+                            <span id="dinoLivesDisplay" class="text-sm tracking-widest">❤️❤️❤️</span>
+                            <span id="dinoLivesNum" class="text-xs font-display font-bold text-rose-300">(3)</span>
+                        </div>
+
+                        <!-- Skor -->
+                        <div class="flex items-center gap-1.5 bg-white/10 px-3.5 py-1.5 rounded-xl border border-amber-400/30">
+                            <span class="text-xs text-slate-300">Skor:</span>
+                            <span id="dinoLiveScore" class="font-display font-extrabold text-amber-300 text-sm sm:text-base">0</span>
+                            <span class="text-xs text-slate-400">/ 100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Area Canvas Game Dino -->
+                <div class="relative bg-gradient-to-b from-sky-50 via-amber-50/40 to-amber-100/60 border-b border-slate-200 select-none">
+                    <canvas id="dinoCanvas" width="760" height="230" class="w-full h-48 sm:h-56 block cursor-pointer"></canvas>
+
+                    <!-- Tombol Lompat Mobile / Klik -->
+                    <div id="dinoControlsBar" class="px-5 py-2.5 bg-amber-100/80 border-t border-amber-200/80 flex items-center justify-between text-xs text-amber-950">
+                        <span id="dinoStatusHint" class="font-medium flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
+                            Berlari real-time menuju pos soal baru acak berikutnya...
+                        </span>
+                        <button type="button" onclick="triggerDinoJump()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-display font-bold text-xs shadow-sm transition-all cursor-pointer">
+                            LOMPAT (SPASI)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel Soal yang Muncul Saat Dino Mencapai Checkpoint -->
+                <div id="dinoQuestionModal" class="hidden p-5 sm:p-7 bg-white border-t-4 border-amber-400 animate-screen">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-display font-bold text-xs">
+                                🚧 POS TANTANGAN <span id="dinoModalNumber">1</span>/10
+                            </span>
+                            <span id="dinoQuestionCategory" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                                Kategori
+                            </span>
+                        </div>
+                        <span class="text-xs font-medium text-rose-600 font-semibold">Jawaban salah mengurangi 1 nyawa (❤️)</span>
+                    </div>
+
+                    <h3 id="dinoQuestionText" class="font-display font-bold text-slate-800 text-base sm:text-lg leading-relaxed mb-4">
+                        Memuat soal...
+                    </h3>
+
+                    <div id="dinoOptionsContainer" class="space-y-2.5">
+                        <!-- Opsi jawaban diisi JS -->
+                    </div>
+
+                    <!-- Feedback Jawaban Dino -->
+                    <div id="dinoFeedbackBox" class="hidden mt-4 rounded-2xl p-4 border">
+                        <div class="flex items-start gap-3">
+                            <div id="dinoFeedbackIcon" class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5"></div>
+                            <div class="flex-1">
+                                <h4 id="dinoFeedbackTitle" class="font-display font-bold text-sm mb-0.5">Status</h4>
+                                <p id="dinoFeedbackExplanation" class="text-xs leading-relaxed text-slate-700"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="dinoContinueContainer" class="hidden mt-4 pt-3 border-t border-slate-100 flex justify-end">
+                        <button type="button" onclick="continueDinoRun()" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-slate-950 font-display font-extrabold text-xs sm:text-sm py-2.5 px-5 rounded-xl shadow-md transition-all cursor-pointer">
+                            <span id="dinoContinueBtnText">Lanjut Berlari 🦖</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- =========================================================
+                 4C. LAYAR MODE PESAWAT SERANG (10 SOAL)
+            ========================================================== -->
+            <section id="planeScreen" class="hidden animate-screen bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+                <!-- Header HUD Pesawat Serang -->
+                <div class="bg-slate-950 text-white px-5 py-4 sm:px-7 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">✈️</span>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-display font-bold text-sm sm:text-base text-sky-300">MODE PESAWAT SERANG</span>
+                                <span id="planeQuestionCounter" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/15 text-amber-300">
+                                    Misi 1 / 10
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-slate-300">10 Soal • Benar = Musuh Meledak • Salah = Musuh Serang Pesawat Anda</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                        <!-- Badge Kebal Pesawat (Aktif saat pesawat meledak karena jawaban salah) -->
+                        <div id="planeInvincibleBadge" class="hidden items-center gap-1.5 bg-cyan-500/20 px-3 py-1.5 rounded-xl border border-cyan-300/60 text-cyan-200 animate-pulse">
+                            <span class="text-xs">🛡️</span>
+                            <span class="text-xs font-display font-bold tabular-nums" id="planeInvincibleTimer">3.0s</span>
+                        </div>
+
+                        <!-- Nyawa Pesawat -->
+                        <div class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-xl border border-rose-400/30" title="Nyawa Pesawat">
+                            <span id="planeLivesDisplay" class="text-sm tracking-widest">✈️✈️✈️</span>
+                            <span id="planeLivesNum" class="text-xs font-display font-bold text-rose-300">(3)</span>
+                        </div>
+
+                        <!-- Skor -->
+                        <div class="flex items-center gap-1.5 bg-white/10 px-3.5 py-1.5 rounded-xl border border-sky-400/30">
+                            <span class="text-xs text-slate-300">Skor:</span>
+                            <span id="planeLiveScore" class="font-display font-extrabold text-sky-300 text-sm sm:text-base">0</span>
+                            <span class="text-xs text-slate-400">/ 100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Area Canvas Pesawat Serang -->
+                <div class="relative bg-gradient-to-b from-slate-900 via-sky-950 to-sky-900 border-b border-slate-700 select-none">
+                    <canvas id="planeCanvas" width="760" height="195" class="w-full h-44 sm:h-52 block"></canvas>
+                    <div class="px-5 py-2 bg-sky-950/90 border-t border-sky-800/70 flex items-center justify-between text-xs text-sky-100">
+                        <span id="planeStatusHint" class="font-medium flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+                            Siap — jawab soal misi untuk menyerang!
+                        </span>
+                        <span class="text-[11px] text-amber-300 font-semibold"></span>
+                    </div>
+                </div>
+
+                <!-- Panel Soal Mode Pesawat Serang -->
+                <div class="p-5 sm:p-7 bg-white">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 font-display font-bold text-xs">
+                                🎯 MISI SERANG <span id="planeModalNumber">1</span>/10
+                            </span>
+                            <span id="planeQuestionCategory" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                                Kategori
+                            </span>
+                        </div>
+                        <span class="text-xs font-medium text-rose-600 font-semibold">Benar = Musuh meledak • Salah = Musuh serang pesawat Anda</span>
+                    </div>
+
+                    <h3 id="planeQuestionText" class="font-display font-bold text-slate-800 text-base sm:text-lg leading-relaxed mb-4">
+                        Memuat soal misi pesawat...
+                    </h3>
+
+                    <div id="planeOptionsContainer" class="space-y-2.5">
+                        <!-- Opsi jawaban diisi JS -->
+                    </div>
+
+                    <!-- Feedback Jawaban Pesawat -->
+                    <div id="planeFeedbackBox" class="hidden mt-4 rounded-2xl p-4 border">
+                        <div class="flex items-start gap-3">
+                            <div id="planeFeedbackIcon" class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5"></div>
+                            <div class="flex-1">
+                                <h4 id="planeFeedbackTitle" class="font-display font-bold text-sm mb-0.5">Status</h4>
+                                <p id="planeFeedbackExplanation" class="text-xs leading-relaxed text-slate-700"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="planeContinueContainer" class="hidden mt-4 pt-3 border-t border-slate-100 flex justify-end">
+                        <button type="button" onclick="continuePlaneMission()" class="inline-flex items-center gap-2 bg-sky-600 hover:bg-sky-700 active:scale-[0.98] text-white font-display font-extrabold text-xs sm:text-sm py-2.5 px-5 rounded-xl shadow-md transition-all cursor-pointer">
+                            <span id="planeContinueBtnText">Misi Berikutnya ✈️</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- =========================================================
+                 5. HALAMAN HASIL AKHIR (RESULT SCREEN)
+            ========================================================== -->
+            <section id="resultScreen" class="hidden animate-screen bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+                <div class="bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-800 p-6 sm:p-10 text-center text-white relative overflow-hidden">
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(251,191,36,0.18),transparent_60%)] pointer-events-none"></div>
+
+                    <div class="relative z-10">
+                        <span id="resultModeBadge" class="inline-block px-3.5 py-1 rounded-full bg-white/15 border border-white/20 text-amber-200 text-xs font-semibold uppercase tracking-wider mb-3">
+                            Hasil Evaluasi Kuis
+                        </span>
+                        <h2 id="resultHeadingTitle" class="font-display text-2xl sm:text-3xl font-extrabold mb-6">
+                            Kuis Selesai!
+                        </h2>
+
+                        <div class="relative w-40 h-40 sm:w-44 sm:h-44 mx-auto mb-5 flex items-center justify-center">
+                            <svg class="w-full h-full -rotate-90 transform" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.15)" stroke-width="10" fill="none"></circle>
+                                <circle id="scoreRingCircle" cx="60" cy="60" r="52" stroke="#fbbf24" stroke-width="10" stroke-linecap="round" fill="none"
+                                    stroke-dasharray="326.73" stroke-dashoffset="326.73" class="transition-all duration-1000 ease-out"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span id="finalScoreDisplay" class="font-display font-extrabold text-4xl sm:text-5xl text-white leading-none">0</span>
+                                <span class="text-xs sm:text-sm font-medium text-emerald-200 mt-1">dari 100</span>
+                            </div>
+                        </div>
+
+                        <div id="predicateBadge" class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-amber-400 text-slate-900 font-display font-bold text-sm sm:text-base shadow-lg"></div>
+                        <p id="predicateMessage" class="text-emerald-100 text-xs sm:text-sm max-w-lg mx-auto mt-3 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-4 flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <div>
+                                <div class="text-xs font-medium text-emerald-700">Jawaban Benar</div>
+                                <div id="correctCountDisplay" class="font-display font-extrabold text-2xl text-emerald-900">0 Soal</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-rose-50/80 border border-rose-200/80 rounded-2xl p-4 flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            </div>
+                            <div>
+                                <div class="text-xs font-medium text-rose-700">Jawaban Salah / Terlewat</div>
+                                <div id="wrongCountDisplay" class="font-display font-extrabold text-2xl text-rose-900">0 Soal</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-7">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display font-bold text-slate-800 text-sm sm:text-base">Rekapitulasi Jawaban Anda</h3>
+                            <span class="text-xs text-slate-400">10 Poin / Benar</span>
+                        </div>
+                        <div id="reviewList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button onclick="showMaterialScreen()" class="flex items-center justify-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-display font-bold text-sm py-3.5 px-4 rounded-xl transition-all cursor-pointer border border-emerald-200">
+                            <span>Baca Materi</span>
+                        </button>
+                        <button onclick="startCountdown(selectedGameMode)" class="flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 text-white font-display font-bold text-sm py-3.5 px-4 rounded-xl shadow-md transition-all cursor-pointer">
+                            <span>Main Lagi</span>
+                        </button>
+                        <button onclick="goToHome()" class="flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold text-sm py-3.5 px-4 rounded-xl transition-all cursor-pointer">
+                            <span>Beranda</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer Credit Kelompok 4 -->
+    <footer class="w-full py-5 px-4 text-center border-t border-slate-200/70 bg-white/60 backdrop-blur-sm">
+        <p class="text-xs sm:text-sm font-semibold text-slate-700">
+            Disusun oleh <span class="text-emerald-700 font-bold">Kelompok 4</span>
+        </p>
+        <p class="text-[11px] text-slate-500 mt-1 max-w-2xl mx-auto">
+            Fabrio Satriya Darmawan • Abdul Basith • Juan Satria Pranata • Aziz Farizkika Toni • Muhammad Faqih
+        </p>
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT LOGIKA KUIS, MODE DINO, MODE PESAWAT SERANG, SOAL TERPISAH & AUDIO
+    ========================================================== -->
+    <script>
+        const QUESTION_DURATION = 10; // Waktu dasar 10 detik per soal di Mode Kuis
+        const BONUS_SECONDS = 5;      // Bonus tambahan waktu saat menjawab benar
+        const DINO_INVINCIBLE_MS = 3000; // Durasi kebal Dino selama 3 detik (3000 ms) saat nyawa berkurang
+        const PLANE_INVINCIBLE_MS = 3000; // Durasi kebal Pesawat selama 3 detik saat pesawat meledak (jawaban salah)
+        const PLANE_ATTACK_SHOTS = 5; // Jumlah tembakan serang pada pesawat anda dan pesawat musuh
+
+        // 10 Soal untuk Mode Kuis Klasik
+        const quizData = [
+            {
+                category: "Konsep Dasar",
+                question: "Apa makna utama dari 'Moderasi Beragama' (Wasathiyah) dalam konteks kehidupan bermasyarakat di Indonesia?",
+                options: [
+                    "Mencampuradukkan seluruh ajaran agama menjadi satu keyakinan baru",
+                    "Cara pandang, sikap, dan praktik beragama di jalan tengah yang adil, berimbang, dan tidak ekstrem",
+                    "Mengurangi kewajiban ibadah pribadi demi menyesuaikan tren digital modern",
+                    "Memaksakan pemahaman satu kelompok kepada masyarakat luas agar seragam"
+                ],
+                correctIndex: 1,
+                explanation: "Moderasi beragama bukan berarti memoderasi ajaran agama itu sendiri, melainkan cara pandang dan perilaku umat beragama agar mengambil jalan tengah (wasathiyah), adil, berimbang, dan menjauhi sikap ekstrem."
+            },
+            {
+                category: "4 Indikator Utama",
+                question: "Kementerian Agama RI merumuskan 4 indikator utama moderasi beragama. Manakah di bawah ini yang merupakan keempat indikator tersebut?",
+                options: [
+                    "Komitmen kebangsaan, toleransi, anti-kekerasan, dan penerimaan terhadap tradisi",
+                    "Kebebasan mutlak, individualisme, sekularisme, dan modernisasi digital",
+                    "Keseragaman budaya, fanatisme kelompok, debat terbuka, dan eksklusivisme",
+                    "Penguasaan teknologi, popularitas dakwah, solidaritas internal, dan kompetisi"
+                ],
+                correctIndex: 0,
+                explanation: "Empat indikator utama moderasi beragama meliputi: (1) Komitmen kebangsaan, (2) Toleransi, (3) Anti-kekerasan, dan (4) Penerimaan/akomodatif terhadap tradisi dan budaya lokal."
+            },
+            {
+                category: "Literasi & Tabayyun",
+                question: "Saat menerima pesan berantai di WhatsApp atau media sosial yang berisi isu sensitif dan memprovokasi kebencian antarumat beragama, sikap moderat yang paling tepat adalah...",
+                options: [
+                    "Langsung meneruskannya ke grup keluarga agar semua orang segera waspada",
+                    "Memberikan komentar emosional untuk membela kelompok sendiri",
+                    "Melakukan tabayyun (cek fakta dan verifikasi sumber resmi) sebelum mempercayai atau menyebarkannya",
+                    "Menyimpan pesan tersebut lalu menjadikannya bahan perdebatan di kolom komentar publik"
+                ],
+                correctIndex: 2,
+                explanation: "Prinsip tabayyun (klarifikasi dan verifikasi kebenaran informasi) sangat krusial di era digital untuk memutus rantai hoaks bernuansa SARA yang dapat merusak kerukunan."
+            },
+            {
+                category: "Algoritma & Echo Chamber",
+                question: "Algoritma media sosial sering menciptakan 'Echo Chamber' (ruang gema), yaitu kondisi ketika pengguna hanya terpapar pandangan yang sama dengan keyakinannya. Apa dampak negatifnya bagi moderasi beragama?",
+                options: [
+                    "Meningkatkan kemampuan berpikir kritis terhadap perbedaan pendapat",
+                    "Membuat pengguna mudah merasa paling benar sendiri dan sulit berempati pada kelompok yang berbeda",
+                    "Mempercepat proses verifikasi fakta dari berbagai sumber keagamaan",
+                    "Memperluas jaringan dialog lintas iman secara otomatis di internet"
+                ],
+                correctIndex: 1,
+                explanation: "Echo chamber membuat seseorang terus-menerus mendengar gema pendapatnya sendiri sehingga rentan memicu fanatisme sempit, polarisasi, dan berkurangnya empati terhadap perbedaan."
+            },
+            {
+                category: "Toleransi Digital",
+                question: "Ketika melihat unggahan perayaan hari besar keagamaan umat lain di lini masa media sosial, bagaimana wujud sikap toleransi digital yang mencerminkan moderasi beragama?",
+                options: [
+                    "Menghormati ruang ekspresi mereka tanpa menuliskan komentar hujatan atau merendahkan",
+                    "Membanjiri kolom komentar dengan perdebatan teologis yang memicu keributan",
+                    "Melaporkan akun tersebut secara massal karena berbeda keyakinan",
+                    "Mengedit unggahan tersebut menjadi meme yang bersifat menyindir"
+                ],
+                correctIndex: 0,
+                explanation: "Toleransi di ruang digital diwujudkan dengan menghormati hak setiap warga negara untuk mengekspresikan keyakinannya secara damai tanpa ujaran kebencian maupun perundungan siber."
+            },
+            {
+                category: "Anti-Kekerasan Digital",
+                question: "Tindakan doxing (menyebarkan data pribadi seseorang), perundungan siber (cyberbullying), dan ujaran kebencian atas nama agama bertentangan dengan indikator moderasi beragama, yaitu...",
+                options: [
+                    "Komitmen kebangsaan",
+                    "Anti-kekerasan",
+                    "Penerimaan terhadap tradisi",
+                    "Kreativitas konten"
+                ],
+                correctIndex: 1,
+                explanation: "Kekerasan tidak hanya berbentuk fisik, tetapi juga kekerasan verbal dan psikis di ruang digital seperti ujaran kebencian, ancaman, dan doxing."
+            },
+            {
+                category: "Komitmen Kebangsaan",
+                question: "Dalam ruang digital yang tanpa batas negara, bagaimana cara menjaga komitmen kebangsaan saat berinteraksi dengan konten keagamaan transnasional?",
+                options: [
+                    "Mengadopsi seluruh ideologi luar tanpa mempertimbangkan nilai Pancasila dan UUD 1945",
+                    "Menjadikan Pancasila dan prinsip Bhinneka Tunggal Ika sebagai filter agar nilai agama selaras dengan keutuhan NKRI",
+                    "Menolak seluruh informasi keagamaan yang berasal dari luar negeri secara mutlak",
+                    "Mengutamakan identitas kelompok di atas kepentingan persatuan bangsa"
+                ],
+                correctIndex: 1,
+                explanation: "Komitmen kebangsaan menuntut umat beragama menempatkan nilai agama dan semangat berbangsa dalam bingkai Pancasila serta keutuhan NKRI secara harmonis."
+            },
+            {
+                category: "Akomodatif terhadap Tradisi",
+                question: "Banyak kreator konten dakwah di media sosial memadukan pesan moral agama dengan seni budaya Nusantara seperti wayang, gamelan, atau pantun lokal. Sikap ini mencerminkan...",
+                options: [
+                    "Penyimpangan nilai agama karena mengikuti tren hiburan semata",
+                    "Penerimaan yang akomodatif terhadap tradisi dan kearifan lokal selama tidak bertentangan dengan pokok ajaran agama",
+                    "Upaya menggantikan ajaran agama dengan adat istiadat daerah",
+                    "Sikap eksklusif yang hanya ditujukan untuk satu suku tertentu"
+                ],
+                correctIndex: 1,
+                explanation: "Salah satu ciri moderasi beragama di Indonesia adalah ramah dan akomodatif terhadap budaya lokal sebagai media dakwah yang sejuk dan membumi."
+            },
+            {
+                category: "Literasi Keagamaan Digital",
+                question: "Di era banjir informasi, banyak potongan video ceramah pendek (shorts/reels) berdurasi 15-30 detik yang sering dipotong di luar konteks aslinya. Langkah bijak pengguna media sosial adalah...",
+                options: [
+                    "Langsung menghakimi penceramah berdasarkan potongan video singkat tersebut",
+                    "Menyebarkan potongan video itu dengan judul provokatif agar viral",
+                    "Mencari video lengkapnya untuk memahami konteks utuh serta merujuk pada ulama/tokoh agama yang kredibel",
+                    "Menjadikan potongan video singkat sebagai satu-satunya rujukan hukum agama"
+                ],
+                correctIndex: 2,
+                explanation: "Potongan video pendek sering kali kehilangan konteks utuh (out of context). Literasi digital menuntut kita menelusuri sumber lengkap dan belajar dari otoritas keilmuan yang jelas."
+            },
+            {
+                category: "Peran Generasi Muda",
+                question: "Sebagai generasi muda di era digital, kontribusi positif apa yang paling efektif untuk memperkuat ekosistem moderasi beragama di media sosial?",
+                options: [
+                    "Membuat akun anonim untuk menyerang akun-akun yang berbeda pandangan",
+                    "Memproduksi dan membagikan konten narasi damai, edukatif, inklusif, serta menyejukkan",
+                    "Menghindari seluruh interaksi sosial dengan teman yang berbeda latar belakang",
+                    "Hanya mengikuti perdebatan panas di media sosial tanpa memberikan solusi"
+                ],
+                correctIndex: 1,
+                explanation: "Generasi muda dapat menjadi duta moderasi digital dengan membanjiri ruang publik menggunakan narasi perdamaian, empati, dan konten edukatif yang membangun."
+            }
+        ];
+
+        // 10 Soal Berbeda Khusus untuk Mode Dino dan Mode Pesawat Serang
+        const dinoAndPlaneQuizData = [
+            {
+                category: "Adab Diskusi Daring",
+                question: "Di kolom komentar unggahan keagamaan yang membahas perbedaan pendapat, pendekatan mana yang paling mencerminkan moderasi beragama di era digital?",
+                options: [
+                    "Menulis komentar dengan bahasa santun, berfokus pada gagasan, dan menghindari pelabelan buruk terhadap pihak lain",
+                    "Membalas komentar yang berbeda dengan sindiran tajam agar lawan bicara merasa malu",
+                    "Mengajak pengikut lain untuk menyerang akun yang memiliki sudut pandang berbeda",
+                    "Menghapus semua jejak diskusi sehat dan menggantinya dengan perdebatan emosional"
+                ],
+                correctIndex: 0,
+                explanation: "Moderasi digital tampak dari adab berkomunikasi: menyampaikan pendapat secara santun, fokus pada substansi, serta tidak merendahkan martabat sesama pengguna."
+            },
+            {
+                category: "Konten AI & Deepfake",
+                question: "Beredar video manipulasi AI (deepfake) atau kutipan palsu yang seolah-olah diucapkan tokoh agama tertentu untuk menyulut ketegangan antarumat. Langkah yang tepat dilakukan adalah...",
+                options: [
+                    "Segera mengunggah ulang untuk meminta klarifikasi publik secara luas",
+                    "Memeriksa keaslian melalui akun resmi tokoh/lembaga terkait dan portal cek fakta sebelum bereaksi",
+                    "Memercayai video tersebut karena tampilannya terlihat meyakinkan",
+                    "Menjadikannya alasan untuk mencurigai seluruh pemeluk agama lain"
+                ],
+                correctIndex: 1,
+                explanation: "Perkembangan AI dan konten sintetis menuntut verifikasi ekstra melalui sumber resmi dan pemeriksa fakta agar tidak terjebak manipulasi yang merusak kerukunan."
+            },
+            {
+                category: "Kurasi Algoritma Sehat",
+                question: "Bagaimana cara cerdas memanfaatkan algoritma media sosial agar mendukung sikap moderat dan terbuka terhadap keberagaman?",
+                options: [
+                    "Hanya mengklik konten provokatif agar tahu siapa yang harus diwaspadai",
+                    "Membatasi pertemanan hanya pada orang yang sepaham secara kaku",
+                    "Berinteraksi aktif dengan konten edukatif, dialog damai, dan beragam perspektif yang kredibel",
+                    "Mengabaikan seluruh informasi sosial kemasyarakatan di dunia maya"
+                ],
+                correctIndex: 2,
+                explanation: "Algoritma merespons pola interaksi kita; memberi perhatian pada konten edukatif dan inklusif membantu menjaga wawasan tetap seimbang serta empatik."
+            },
+            {
+                category: "Perbedaan Tafsir & Sikap Tengah",
+                question: "Dalam isu tata cara atau pendekatan keagamaan di media sosial, mengapa sikap moderat menolak ekstremisme pada dua kutub yang berlawanan?",
+                options: [
+                    "Karena semua pandangan harus dianggap sama persis tanpa rujukan ilmu",
+                    "Karena ekstremisme kanan maupun kiri sama-sama memicu sikap kaku, memaksakan kehendak, atau mengabaikan nilai keseimbangan",
+                    "Karena perbedaan pendapat sama sekali dilarang dalam kehidupan bermasyarakat",
+                    "Karena sikap ekstrem hanya terjadi di dunia nyata dan tidak berdampak di internet"
+                ],
+                correctIndex: 1,
+                explanation: "Moderasi beragama berada di jalan tengah: menolak sikap kaku/eksklusif yang memaksakan diri maupun sikap terlalu permisif yang mengabaikan prinsip keseimbangan dan keadaban."
+            },
+            {
+                category: "Kolaborasi Digital Lintas Iman",
+                question: "Contoh nyata pemanfaatan media sosial untuk memperkuat moderasi beragama melalui kolaborasi lintas kelompok adalah...",
+                options: [
+                    "Mengadakan penggalangan donasi kemanusiaan dan kampanye anti-perundungan siber bersama komunitas lintas iman",
+                    "Membentuk kelompok tertutup khusus untuk saling menyalahkan keyakinan lain",
+                    "Menjadikan perayaan hari besar sebagai ajang kompetisi popularitas daring",
+                    "Menghindari kerja sama sosial dengan warga yang berbeda latar belakang"
+                ],
+                correctIndex: 0,
+                explanation: "Kolaborasi digital yang berfokus pada kemanusiaan, kepedulian sosial, dan pencegahan kekerasan siber memperkuat kohesi sosial di tengah masyarakat majemuk."
+            },
+            {
+                category: "Waspada Provokasi & Rage Bait",
+                question: "Sebuah akun anonim membuat unggahan kontroversial dengan judul memancing amarah ('rage bait') terkait isu keagamaan. Respon paling bijak adalah...",
+                options: [
+                    "Terpancing emosi dan membalas dengan kalimat kasar di kolom komentar",
+                    "Membagikannya ke berbagai grup agar ramai diperdebatkan",
+                    "Tidak memberi panggung provokasi, melaporkannya jika melanggar aturan/kebencian, serta menjaga narasi damai",
+                    "Menganggap seluruh pengguna media sosial memiliki niat yang sama dengan akun tersebut"
+                ],
+                correctIndex: 2,
+                explanation: "Konten pemicu amarah sering kali mengejar engagement atau konflik. Menahan diri, melaporkan pelanggaran, dan menjaga narasi damai membantu meredam eskalasi."
+            },
+            {
+                category: "Otoritas & Rujukan Keilmuan",
+                question: "Mengapa seseorang perlu berhati-hati belajar agama secara instan hanya dari satu potongan unggahan media sosial?",
+                options: [
+                    "Karena media sosial tidak pernah memuat informasi yang benar",
+                    "Karena unggahan singkat sering menyederhanakan masalah kompleks dan bisa dilepaskan dari konteks serta metodologi keilmuan",
+                    "Karena belajar agama hanya sah jika dilakukan melalui buku cetak lama",
+                    "Karena kreator konten digital dilarang membahas nilai moral"
+                ],
+                correctIndex: 1,
+                explanation: "Memahami ajaran dan etika beragama secara utuh memerlukan konteks, rujukan yang jelas, serta bimbingan sumber yang kredibel agar tidak salah tafsir."
+            },
+            {
+                category: "Jejak Digital & Persatuan Bangsa",
+                question: "Sebagai warga negara Indonesia yang aktif di dunia maya, bagaimana memastikan aktivitas digital selaras dengan nilai kebangsaan?",
+                options: [
+                    "Menempatkan kepentingan kelompok sempit di atas persatuan dan martabat sesama anak bangsa",
+                    "Menyebarkan kebencian berbasis identitas daerah atau keyakinan saat momentum tertentu",
+                    "Menjaga agar setiap unggahan dan komentar memperkuat persaudaraan, keadilan, dan keutuhan NKRI",
+                    "Menghindari penggunaan bahasa Indonesia yang baik saat berdiskusi publik"
+                ],
+                correctIndex: 2,
+                explanation: "Jejak digital yang bertanggung jawab dan menjunjung persatuan bangsa mencerminkan komitmen kebangsaan yang hidup dalam praktik sehari-hari."
+            },
+            {
+                category: "Empati terhadap Minoritas & Perbedaan",
+                question: "Ketika sebuah kelompok minoritas atau pihak yang berbeda pendapat mengalami perundungan siber di media sosial, sikap moderat yang ditunjukkan adalah...",
+                options: [
+                    "Ikut mengejek karena merasa bukan bagian dari kelompok tersebut",
+                    "Bersikap acuh tak acuh meskipun melihat tindakan perundungan terang-terangan",
+                    "Menunjukkan empati, menolak perundungan, dan menyuarakan keadilan serta saling menghormati",
+                    "Menyalahkan korban atas munculnya komentar kebencian tersebut"
+                ],
+                correctIndex: 2,
+                explanation: "Sikap anti-kekerasan dan toleransi mendorong kita untuk menolak segala bentuk perundungan digital serta membela keadaban bersama."
+            },
+            {
+                category: "Kearifan Lokal di Ruang Siber",
+                question: "Bagaimana kearifan lokal seperti falsafah gotong royong atau tepa selira dapat diterapkan dalam interaksi digital sehari-hari?",
+                options: [
+                    "Dengan saling membantu meluruskan informasi keliru secara sopan dan tenggang rasa dalam ruang obrolan digital",
+                    "Dengan membatasi nilai kearifan lokal hanya pada acara seremonial tahunan",
+                    "Dengan menganggap nilai tradisi tidak relevan lagi di era internet cepat",
+                    "Dengan memaksakan adat satu daerah kepada seluruh pengguna internet"
+                ],
+                correctIndex: 0,
+                explanation: "Nilai gotong royong dan tepa selira (tenggang rasa) sangat relevan di ruang digital untuk saling mengingatkan secara santun dan menjaga keharmonisan bersama."
+            }
+        ];
+
+        let selectedGameMode = 'quiz'; // 'quiz', 'dino', atau 'plane'
+        let activeQuestions = [];
+        let lastDinoOrder = null;
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let hasAnswered = false;
+        let userAnswers = [];
+        let soundEnabled = true;
+        let countdownInterval = null;
+        let questionTimerInterval = null;
+        let timeLeft = QUESTION_DURATION;
+        let maxTimeForQuestion = QUESTION_DURATION;
+
+        function shuffleOnce(sourceArray) {
+            const copy = sourceArray.map(item => ({ ...item }));
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function calcOrderDifference(orderA, orderB) {
+            if (!orderA || !orderB || orderA.length !== orderB.length) return 0;
+            let diff = 0;
+            for (let i = 0; i < orderA.length; i++) {
+                if (orderA[i].question !== orderB[i].question) {
+                    diff += 2;
+                }
+                const posInB = orderB.findIndex(q => q.question === orderA[i].question);
+                diff += Math.abs(i - posInB);
+            }
+            return diff;
+        }
+
+        function getMostDifferentShuffledQuestions(sourceArray, avoidOrder = null) {
+            let bestCandidate = null;
+            let bestScore = -1;
+
+            for (let attempt = 0; attempt < 60; attempt++) {
+                const candidate = shuffleOnce(sourceArray);
+                const diffFromBase = calcOrderDifference(candidate, sourceArray);
+                const diffFromPrev = avoidOrder ? calcOrderDifference(candidate, avoidOrder) : diffFromBase;
+                const combinedDiff = diffFromBase + diffFromPrev;
+
+                if (combinedDiff > bestScore) {
+                    bestScore = combinedDiff;
+                    bestCandidate = candidate;
+                }
+            }
+            return bestCandidate || shuffleOnce(sourceArray);
+        }
+
+        function playTone(type) {
+            if (!soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                const synth = new Tone.Synth({
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 0.01, decay: 0.15, sustain: 0.05, release: 0.2 }
+                }).toDestination();
+                synth.volume.value = -10;
+
+                if (type === 'tick') {
+                    synth.triggerAttackRelease('C5', '16n');
+                } else if (type === 'go') {
+                    synth.triggerAttackRelease('G5', '8n');
+                } else if (type === 'jump') {
+                    synth.triggerAttackRelease('D5', '32n');
+                } else if (type === 'laser') {
+                    synth.triggerAttackRelease('C6', '32n');
+                } else if (type === 'hit') {
+                    synth.triggerAttackRelease('A2', '8n');
+                } else if (type === 'explosion') {
+                    const noise = new Tone.NoiseSynth({
+                        noise: { type: 'white' },
+                        envelope: { attack: 0.005, decay: 0.35, sustain: 0 }
+                    }).toDestination();
+                    noise.volume.value = -8;
+                    noise.triggerAttackRelease('8n');
+                    synth.triggerAttackRelease('G2', '8n');
+                } else if (type === 'shield') {
+                    synth.triggerAttackRelease('A5', '32n');
+                } else if (type === 'correct') {
+                    synth.triggerAttackRelease('E5', '16n');
+                    setTimeout(() => synth.triggerAttackRelease('A5', '16n'), 90);
+                    setTimeout(() => synth.triggerAttackRelease('C6', '8n'), 180);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease('E3', '8n');
+                } else if (type === 'finish') {
+                    synth.triggerAttackRelease('C5', '16n');
+                    setTimeout(() => synth.triggerAttackRelease('E5', '16n'), 100);
+                    setTimeout(() => synth.triggerAttackRelease('G5', '16n'), 200);
+                    setTimeout(() => synth.triggerAttackRelease('C6', '4n'), 300);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundOnIcon').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('soundOffIcon').classList.toggle('hidden', soundEnabled);
+        }
+
+        function stopAllTimers() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            if (questionTimerInterval) clearInterval(questionTimerInterval);
+            stopDinoLoop();
+            stopPlaneLoop();
+        }
+
+        function showScreen(screenId) {
+            const screens = ['startScreen', 'modeScreen', 'materialScreen', 'countdownScreen', 'quizScreen', 'dinoScreen', 'planeScreen', 'resultScreen'];
+            screens.forEach(id => {
+                const el = document.getElementById(id);
+                if (id === screenId) {
+                    el.classList.remove('hidden');
+                    el.classList.remove('animate-screen');
+                    void el.offsetWidth;
+                    el.classList.add('animate-screen');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+        }
+
+        function goToHome() {
+            stopAllTimers();
+            showScreen('startScreen');
+        }
+
+        function showModeScreen() {
+            stopAllTimers();
+            showScreen('modeScreen');
+        }
+
+        function showMaterialScreen() {
+            stopAllTimers();
+            showScreen('materialScreen');
+        }
+
+        function startCountdown(mode = 'quiz') {
+            stopAllTimers();
+            selectedGameMode = mode;
+
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+            hasAnswered = false;
+
+            if (selectedGameMode === 'dino') {
+                activeQuestions = shuffleOnce(dinoAndPlaneQuizData);
+                lastDinoOrder = activeQuestions.map(q => ({ ...q }));
+            } else if (selectedGameMode === 'plane') {
+                activeQuestions = getMostDifferentShuffledQuestions(dinoAndPlaneQuizData, lastDinoOrder);
+            } else {
+                activeQuestions = [...quizData];
+            }
+
+            showScreen('countdownScreen');
+
+            let count = 3;
+            const numberEl = document.getElementById('countdownNumber');
+            const subtitleEl = document.getElementById('countdownSubtitle');
+            const descEl = document.getElementById('countdownDescription');
+
+            const messages = selectedGameMode === 'dino'
+                ? {
+                    3: "Siapkan Dino Runner Real-Time Anda...",
+                    2: "Tekan SPASI atau KLIK layar untuk melompati kaktus!",
+                    1: "10 soal siap dimainkan!"
+                }
+                : selectedGameMode === 'plane'
+                ? {
+                    3: "Bersiaplah — Pesawat & Musuh bersiaga...",
+                    2: "10 soal! Benar = Menyerang hingga Musuh Meledak!",
+                    1: "Salah = Musuh Menyerang Pesawat Anda (-1 Nyawa & Kebal 3s)!"
+                }
+                : {
+                    3: "Bersiap... Fokuskan pikiran Anda!",
+                    2: "10 detik per soal, raih bonus +5 detik!",
+                    1: "Kuis segera dimulai!"
+                };
+
+            descEl.innerHTML = selectedGameMode === 'dino'
+                ? `Dino berlari <strong class="text-amber-700">real-time</strong> melewati kaktus dari rambu pos & menjawab <strong class="text-amber-700">10 soal </strong>! Kebal 3 detik hanya aktif saat nyawa berkurang.`
+                : selectedGameMode === 'plane'
+                ? `Menampilkan <strong class="text-sky-700">10 soal </strong> jika <strong class="text-sky-700"></strong>benar maka pesawat menyerang hingga <strong class="text-emerald-700">pesawat musuh meledak</strong> (muncul lagi saat  ) dan jika salah maka pesawat musuh menyerang <strong class="text-rose-600">pesawat Anda</strong> (-1 nyawa & kebal 3s).`
+                : `Setiap soal memiliki waktu <strong class="text-slate-700">10 detik</strong>. Jawab dengan benar untuk mendapat <strong class="text-emerald-700">bonus +5 detik</strong>!`;
+
+            function renderCount(val) {
+                numberEl.textContent = val;
+                subtitleEl.textContent = messages[val] || "Bersiap...";
+                numberEl.classList.remove('animate-countdown');
+                void numberEl.offsetWidth;
+                numberEl.classList.add('animate-countdown');
+                playTone('tick');
+            }
+
+            renderCount(count);
+
+            countdownInterval = setInterval(() => {
+                count--;
+                if (count >= 1) {
+                    renderCount(count);
+                } else {
+                    clearInterval(countdownInterval);
+                    playTone('go');
+                    if (selectedGameMode === 'dino') {
+                        startDinoMode();
+                    } else if (selectedGameMode === 'plane') {
+                        startPlaneMode();
+                    } else {
+                        startQuiz();
+                    }
+                }
+            }, 1000);
+        }
+
+        /* =========================================================
+           LOGIKA MODE KUIS KLASIK
+        ========================================================= */
+        function startQuiz() {
+            showScreen('quizScreen');
+            loadQuestion();
+        }
+
+        function updateTimerUI() {
+            const timerEl = document.getElementById('questionTimer');
+            const timerBar = document.getElementById('timerBar');
+            const timerBadge = document.getElementById('timerBadge');
+            const timerIcon = document.getElementById('timerIcon');
+
+            timerEl.textContent = `${timeLeft}s`;
+            const pct = Math.max(0, Math.min(100, (timeLeft / maxTimeForQuestion) * 100));
+            timerBar.style.width = `${pct}%`;
+
+            timerEl.classList.remove('text-emerald-700', 'text-amber-600', 'text-rose-600');
+            timerBar.classList.remove('bg-emerald-500', 'bg-amber-500', 'bg-rose-500');
+            timerIcon.classList.remove('text-emerald-600', 'text-amber-500', 'text-rose-600');
+            timerBadge.classList.remove('border-slate-200', 'border-amber-300', 'border-rose-300', 'bg-rose-50/60');
+
+            if (timeLeft <= 3) {
+                timerEl.classList.add('text-rose-600');
+                timerBar.classList.add('bg-rose-500');
+                timerIcon.classList.add('text-rose-600');
+                timerBadge.classList.add('border-rose-300', 'bg-rose-50/60');
+            } else if (timeLeft <= 6) {
+                timerEl.classList.add('text-amber-600');
+                timerBar.classList.add('bg-amber-500');
+                timerIcon.classList.add('text-amber-500');
+                timerBadge.classList.add('border-amber-300');
+            } else {
+                timerEl.classList.add('text-emerald-700');
+                timerBar.classList.add('bg-emerald-500');
+                timerIcon.classList.add('text-emerald-600');
+                timerBadge.classList.add('border-slate-200');
+            }
+        }
+
+        function startQuestionTimer() {
+            if (questionTimerInterval) clearInterval(questionTimerInterval);
+            timeLeft = QUESTION_DURATION;
+            maxTimeForQuestion = QUESTION_DURATION;
+            updateTimerUI();
+
+            questionTimerInterval = setInterval(() => {
+                if (hasAnswered) return;
+
+                timeLeft--;
+                if (timeLeft <= 0) {
+                    timeLeft = 0;
+                    updateTimerUI();
+                    clearInterval(questionTimerInterval);
+                    handleTimeOut();
+                } else {
+                    updateTimerUI();
+                    if (timeLeft <= 3) playTone('tick');
+                }
+            }, 1000);
+        }
+
+        function triggerTimeBonus(bonusSec) {
+            timeLeft += bonusSec;
+            if (timeLeft > maxTimeForQuestion) {
+                maxTimeForQuestion = timeLeft;
+            }
+            updateTimerUI();
+
+            const toast = document.getElementById('bonusTimeToast');
+            toast.textContent = `+${bonusSec}s Bonus!`;
+            toast.classList.remove('hidden', 'animate-bonus');
+            void toast.offsetWidth;
+            toast.classList.add('animate-bonus');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 1500);
+        }
+
+        function handleTimeOut() {
+            if (hasAnswered) return;
+            hasAnswered = true;
+            playTone('wrong');
+
+            const currentData = activeQuestions[currentQuestionIndex];
+            const correctIndex = currentData.correctIndex;
+
+            userAnswers.push({
+                questionNumber: currentQuestionIndex + 1,
+                question: currentData.question,
+                selectedOption: "Waktu Habis (Tidak Menjawab)",
+                correctOption: currentData.options[correctIndex],
+                isCorrect: false
+            });
+
+            lockOptionsAndHighlight(null, correctIndex, false);
+
+            const letters = ['A', 'B', 'C', 'D'];
+            showFeedbackUI(
+                false,
+                `Waktu Habis! (Jawaban Benar: ${letters[correctIndex]})`,
+                currentData.explanation
+            );
+            showNextButton();
+        }
+
+        function lockOptionsAndHighlight(selectedIndex, correctIndex, isCorrect) {
+            const currentData = activeQuestions[currentQuestionIndex];
+            currentData.options.forEach((_, idx) => {
+                const btn = document.getElementById(`option-btn-${idx}`);
+                const badge = document.getElementById(`option-badge-${idx}`);
+
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:border-emerald-500', 'hover:bg-emerald-50/40');
+                btn.classList.add('cursor-default');
+                badge.classList.remove('group-hover:bg-emerald-600', 'group-hover:text-white');
+
+                if (idx === correctIndex) {
+                    btn.classList.remove('border-slate-200/90', 'bg-white');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50/90', 'shadow-sm');
+                    badge.classList.remove('bg-slate-100', 'text-slate-700');
+                    badge.classList.add('bg-emerald-600', 'text-white');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.remove('border-slate-200/90', 'bg-white');
+                    btn.classList.add('border-rose-500', 'bg-rose-50/90');
+                    badge.classList.remove('bg-slate-100', 'text-slate-700');
+                    badge.classList.add('bg-rose-600', 'text-white');
+                } else {
+                    btn.classList.add('opacity-55');
+                }
+            });
+        }
+
+        function showFeedbackUI(isCorrect, title, explanation) {
+            const feedbackBox = document.getElementById('feedbackBox');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackExplanation = document.getElementById('feedbackExplanation');
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+            feedbackIcon.classList.remove('bg-emerald-600', 'bg-rose-600', 'text-white');
+            feedbackTitle.classList.remove('text-emerald-800', 'text-rose-800');
+
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200');
+                feedbackIcon.classList.add('bg-emerald-600', 'text-white');
+                feedbackIcon.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>`;
+                feedbackTitle.classList.add('text-emerald-800');
+            } else {
+                feedbackBox.classList.add('bg-rose-50', 'border-rose-200');
+                feedbackIcon.classList.add('bg-rose-600', 'text-white');
+                feedbackIcon.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                feedbackTitle.classList.add('text-rose-800');
+            }
+
+            feedbackTitle.textContent = title;
+            feedbackExplanation.textContent = explanation;
+        }
+
+        function showNextButton() {
+            const nextBtnContainer = document.getElementById('nextBtnContainer');
+            const nextBtnText = document.getElementById('nextBtnText');
+            nextBtnContainer.classList.remove('hidden');
+
+            if (currentQuestionIndex === activeQuestions.length - 1) {
+                nextBtnText.textContent = "Lihat Hasil Akhir";
+            } else {
+                nextBtnText.textContent = "Soal Berikutnya";
+            }
+        }
+
+        function loadQuestion() {
+            hasAnswered = false;
+            const currentData = activeQuestions[currentQuestionIndex];
+            const totalQuestions = activeQuestions.length;
+
+            document.getElementById('questionCounter').textContent = `Soal ${currentQuestionIndex + 1} dari ${totalQuestions}`;
+            document.getElementById('questionCategory').textContent = currentData.category;
+            document.getElementById('liveScore').textContent = score;
+
+            const progressPercent = ((currentQuestionIndex + 1) / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = `${progressPercent}%`;
+
+            document.getElementById('questionText').textContent = `${currentQuestionIndex + 1}. ${currentData.question}`;
+
+            document.getElementById('feedbackBox').classList.add('hidden');
+            document.getElementById('nextBtnContainer').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+
+            currentData.options.forEach((optionText, index) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.id = `option-btn-${index}`;
+                button.onclick = () => selectAnswer(index);
+                button.className = `
+                    w-full text-left p-4 rounded-2xl border-2 border-slate-200/90 bg-white
+                    hover:border-emerald-500 hover:bg-emerald-50/40
+                    transition-all duration-200 flex items-start gap-3.5 group cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500/40
+                `;
+
+                button.innerHTML = `
+                    <span id="option-badge-${index}" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 group-hover:bg-emerald-600 group-hover:text-white font-display font-bold text-sm flex items-center justify-center shrink-0 transition-colors">
+                        ${letters[index]}
+                    </span>
+                    <span class="text-sm sm:text-base font-medium text-slate-700 group-hover:text-slate-900 pt-1 leading-snug">
+                        ${optionText}
+                    </span>
+                `;
+
+                optionsContainer.appendChild(button);
+            });
+
+            startQuestionTimer();
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (hasAnswered) return;
+            hasAnswered = true;
+
+            const currentData = activeQuestions[currentQuestionIndex];
+            const correctIndex = currentData.correctIndex;
+            const isCorrect = selectedIndex === correctIndex;
+
+            if (isCorrect) {
+                score += 10;
+                document.getElementById('liveScore').textContent = score;
+                triggerTimeBonus(BONUS_SECONDS);
+                playTone('correct');
+            } else {
+                if (questionTimerInterval) clearInterval(questionTimerInterval);
+                playTone('wrong');
+            }
+
+            userAnswers.push({
+                questionNumber: currentQuestionIndex + 1,
+                question: currentData.question,
+                selectedOption: currentData.options[selectedIndex],
+                correctOption: currentData.options[correctIndex],
+                isCorrect: isCorrect
+            });
+
+            lockOptionsAndHighlight(selectedIndex, correctIndex, isCorrect);
+
+            const letters = ['A', 'B', 'C', 'D'];
+            showFeedbackUI(
+                isCorrect,
+                isCorrect
+                    ? `Jawaban Benar! (+10 Poin & +${BONUS_SECONDS}s Waktu)`
+                    : `Kurang Tepat (Jawaban Benar: ${letters[correctIndex]})`,
+                currentData.explanation
+            );
+
+            showNextButton();
+        }
+
+        function nextQuestion() {
+            if (questionTimerInterval) clearInterval(questionTimerInterval);
+            if (currentQuestionIndex < activeQuestions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        /* =========================================================
+           LOGIKA MODE DINO REAL-TIME (KEBAL HANYA SAAT NYAWA BERKURANG)
+        ========================================================= */
+        let dinoAnimFrame = null;
+        let dinoLastTimestamp = null;
+        let dinoPausedForQuestion = false;
+        let dinoLives = 3;
+
+        const DINO_RUN_SPEED_PX_PER_SEC = 285;
+        const DINO_GRAVITY_PX_PER_SEC2 = 2450;
+        const DINO_JUMP_VEL_PX_PER_SEC = -760;
+        const DINO_CHECKPOINT_SPACING = 980;
+        const DINO_MIN_CACTUS_GAP = 540;
+        const DINO_SAFE_GATE_MARGIN = 260;
+
+        let dinoState = {
+            x: 75,
+            y: 145,
+            vy: 0,
+            width: 38,
+            height: 44,
+            groundY: 145,
+            isJumping: false,
+            legAnimTime: 0,
+            distance: 0,
+            nextCheckpointDist: DINO_CHECKPOINT_SPACING,
+            obstacles: [],
+            clouds: [
+                { x: 180, y: 38, speedPxPerSec: 36 },
+                { x: 460, y: 55, speedPxPerSec: 26 },
+                { x: 690, y: 32, speedPxPerSec: 42 }
+            ],
+            flashRemainingSec: 0,
+            invincibleRemainingMs: 0
+        };
+
+        function createFarCactus(canvasWidth, distToCheckpoint) {
+            const gateScreenX = dinoState.x + distToCheckpoint;
+            const maxAllowedX = gateScreenX - DINO_SAFE_GATE_MARGIN;
+            const desiredX = Math.max(canvasWidth + 240, dinoState.x + 480);
+
+            if (maxAllowedX <= dinoState.x + 220) {
+                return null;
+            }
+
+            const spawnX = Math.min(desiredX, maxAllowedX);
+            return {
+                x: spawnX,
+                w: 24 + Math.floor(Math.random() * 8),
+                h: 34 + Math.floor(Math.random() * 8),
+                hitHandled: false
+            };
+        }
+
+        function stopDinoLoop() {
+            if (dinoAnimFrame) {
+                cancelAnimationFrame(dinoAnimFrame);
+                dinoAnimFrame = null;
+            }
+            dinoLastTimestamp = null;
+        }
+
+        function triggerDamageInvincibility(durationMs = DINO_INVINCIBLE_MS) {
+            dinoState.invincibleRemainingMs = Math.max(dinoState.invincibleRemainingMs, durationMs);
+            updateInvincibleUI();
+            playTone('shield');
+        }
+
+        function updateInvincibleUI() {
+            const badge = document.getElementById('dinoInvincibleBadge');
+            const timerText = document.getElementById('dinoInvincibleTimer');
+            if (dinoState.invincibleRemainingMs > 0) {
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+                timerText.textContent = `${(dinoState.invincibleRemainingMs / 1000).toFixed(1)}s`;
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('flex');
+            }
+        }
+
+        function startDinoMode() {
+            showScreen('dinoScreen');
+            dinoLives = 3;
+            dinoPausedForQuestion = false;
+            dinoLastTimestamp = null;
+            const canvas = document.getElementById('dinoCanvas');
+            const initialCactus = createFarCactus(canvas.width, DINO_CHECKPOINT_SPACING);
+
+            dinoState = {
+                x: 75,
+                y: 145,
+                vy: 0,
+                width: 38,
+                height: 44,
+                groundY: 145,
+                isJumping: false,
+                legAnimTime: 0,
+                distance: 0,
+                nextCheckpointDist: DINO_CHECKPOINT_SPACING,
+                obstacles: initialCactus ? [initialCactus] : [],
+                clouds: [
+                    { x: 180, y: 38, speedPxPerSec: 36 },
+                    { x: 460, y: 55, speedPxPerSec: 26 },
+                    { x: 690, y: 32, speedPxPerSec: 42 }
+                ],
+                flashRemainingSec: 0,
+                invincibleRemainingMs: 0
+            };
+
+            updateDinoHUD();
+            updateInvincibleUI();
+            document.getElementById('dinoQuestionModal').classList.add('hidden');
+            document.getElementById('dinoStatusHint').innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
+                Berlari real-time • Capai Pos Soal 1 / 10!
+            `;
+
+            canvas.onclick = () => triggerDinoJump();
+
+            stopDinoLoop();
+            dinoAnimFrame = requestAnimationFrame(updateDinoGame);
+        }
+
+        function updateDinoHUD() {
+            document.getElementById('dinoLiveScore').textContent = score;
+            const posNum = Math.min(currentQuestionIndex + 1, activeQuestions.length);
+            document.getElementById('dinoQuestionCounter').textContent = `Pos ${posNum} / ${activeQuestions.length}`;
+            const safeLives = Math.max(0, dinoLives);
+            const hearts = '❤️'.repeat(safeLives) + '🖤'.repeat(Math.max(0, 3 - safeLives));
+            document.getElementById('dinoLivesDisplay').textContent = hearts;
+            document.getElementById('dinoLivesNum').textContent = `(${safeLives})`;
+        }
+
+        function finishDinoDueToNoLives() {
+            while (currentQuestionIndex < activeQuestions.length) {
+                const q = activeQuestions[currentQuestionIndex];
+                userAnswers.push({
+                    questionNumber: currentQuestionIndex + 1,
+                    question: q.question,
+                    selectedOption: "Nyawa Dino Habis (Terlewat)",
+                    correctOption: q.options[q.correctIndex],
+                    isCorrect: false
+                });
+                currentQuestionIndex++;
+            }
+            stopDinoLoop();
+            showResults();
+        }
+
+        function triggerDinoJump() {
+            if (selectedGameMode !== 'dino' || dinoPausedForQuestion) return;
+            if (!dinoState.isJumping) {
+                dinoState.vy = DINO_JUMP_VEL_PX_PER_SEC;
+                dinoState.isJumping = true;
+                playTone('jump');
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.code === 'Space' || e.code === 'ArrowUp') && selectedGameMode === 'dino') {
+                const dinoScreenVisible = !document.getElementById('dinoScreen').classList.contains('hidden');
+                if (dinoScreenVisible && !dinoPausedForQuestion) {
+                    e.preventDefault();
+                    triggerDinoJump();
+                }
+            }
+        });
+
+        function updateDinoGame(timestamp) {
+            const canvas = document.getElementById('dinoCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            if (!dinoLastTimestamp) dinoLastTimestamp = timestamp;
+            const deltaMs = Math.min(100, Math.max(0, timestamp - dinoLastTimestamp));
+            const dt = deltaMs / 1000;
+            dinoLastTimestamp = timestamp;
+
+            if (!dinoPausedForQuestion) {
+                if (dinoState.invincibleRemainingMs > 0) {
+                    dinoState.invincibleRemainingMs = Math.max(0, dinoState.invincibleRemainingMs - deltaMs);
+                    updateInvincibleUI();
+                }
+
+                const stepDist = DINO_RUN_SPEED_PX_PER_SEC * dt;
+                dinoState.distance += stepDist;
+                dinoState.legAnimTime += dt * 13;
+
+                if (dinoState.isJumping || dinoState.y < dinoState.groundY) {
+                    dinoState.vy += DINO_GRAVITY_PX_PER_SEC2 * dt;
+                    dinoState.y += dinoState.vy * dt;
+
+                    if (dinoState.y >= dinoState.groundY) {
+                        dinoState.y = dinoState.groundY;
+                        dinoState.vy = 0;
+                        dinoState.isJumping = false;
+                    }
+                }
+
+                dinoState.clouds.forEach(c => {
+                    c.x -= c.speedPxPerSec * dt;
+                    if (c.x < -70) c.x = canvas.width + 60;
+                });
+
+                dinoState.obstacles.forEach(obs => {
+                    obs.x -= stepDist;
+
+                    const dinoBox = {
+                        x: dinoState.x + 8,
+                        y: dinoState.y + 6,
+                        w: dinoState.width - 16,
+                        h: dinoState.height - 10
+                    };
+                    const obsBox = {
+                        x: obs.x + 4,
+                        y: (dinoState.groundY + dinoState.height) - obs.h + 4,
+                        w: obs.w - 8,
+                        h: obs.h - 4
+                    };
+
+                    const hit = dinoBox.x < obsBox.x + obsBox.w &&
+                                dinoBox.x + dinoBox.w > obsBox.x &&
+                                dinoBox.y < obsBox.y + obsBox.h &&
+                                dinoBox.y + dinoBox.h > obsBox.y;
+
+                    if (hit && !obs.hitHandled) {
+                        obs.hitHandled = true;
+                        if (dinoState.invincibleRemainingMs > 0) {
+                            playTone('shield');
+                        } else {
+                            dinoLives = Math.max(0, dinoLives - 1);
+                            dinoState.flashRemainingSec = 0.35;
+                            triggerDamageInvincibility(DINO_INVINCIBLE_MS);
+                            playTone('hit');
+                            updateDinoHUD();
+
+                            document.getElementById('dinoStatusHint').innerHTML = `
+                                <span class="w-2 h-2 rounded-full bg-rose-600 animate-ping"></span>
+                                Tertabrak kaktus! -1 Nyawa • Kebal 3.0s aktif!
+                            `;
+
+                            if (dinoLives <= 0) {
+                                finishDinoDueToNoLives();
+                                return;
+                            }
+                        }
+                    }
+                });
+
+                dinoState.obstacles = dinoState.obstacles.filter(obs => obs.x > -50);
+                const distToCheckpoint = dinoState.nextCheckpointDist - dinoState.distance;
+                if (
+                    dinoState.obstacles.length === 0 &&
+                    distToCheckpoint > (DINO_MIN_CACTUS_GAP + DINO_SAFE_GATE_MARGIN)
+                ) {
+                    const nextCactus = createFarCactus(canvas.width, distToCheckpoint);
+                    if (nextCactus) {
+                        dinoState.obstacles.push(nextCactus);
+                    }
+                }
+
+                if (dinoState.flashRemainingSec > 0) {
+                    dinoState.flashRemainingSec = Math.max(0, dinoState.flashRemainingSec - dt);
+                }
+
+                if (dinoState.distance >= dinoState.nextCheckpointDist && currentQuestionIndex < activeQuestions.length) {
+                    dinoPausedForQuestion = true;
+                    dinoState.y = dinoState.groundY;
+                    dinoState.vy = 0;
+                    dinoState.isJumping = false;
+                    drawDinoScene(ctx, canvas);
+                    openDinoQuestionModal();
+                    return;
+                }
+            }
+
+            drawDinoScene(ctx, canvas);
+            dinoAnimFrame = requestAnimationFrame(updateDinoGame);
+        }
+
+        function drawDinoScene(ctx, canvas) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            dinoState.clouds.forEach(c => {
+                ctx.beginPath();
+                ctx.roundRect(c.x, c.y, 52, 16, 8);
+                ctx.roundRect(c.x + 12, c.y - 8, 28, 14, 7);
+                ctx.fill();
+            });
+
+            const floorY = dinoState.groundY + dinoState.height;
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, floorY);
+            ctx.lineTo(canvas.width, floorY);
+            ctx.stroke();
+
+            ctx.fillStyle = '#cbd5e1';
+            for (let i = 0; i < 14; i++) {
+                const gx = ((i * 65 - (dinoState.distance % 65)) + canvas.width) % canvas.width;
+                ctx.fillRect(gx, floorY + 6 + (i % 3) * 5, 8, 2);
+            }
+
+            const distToGate = dinoState.nextCheckpointDist - dinoState.distance;
+            if (distToGate < 380 && currentQuestionIndex < activeQuestions.length) {
+                const gateX = dinoState.x + distToGate + 25;
+                ctx.fillStyle = '#059669';
+                ctx.fillRect(gateX, floorY - 68, 6, 68);
+                ctx.fillStyle = '#f59e0b';
+                ctx.beginPath();
+                ctx.roundRect(gateX - 18, floorY - 84, 44, 22, 6);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 11px sans-serif';
+                ctx.fillText(`POS ${currentQuestionIndex + 1}`, gateX - 13, floorY - 69);
+            }
+
+            dinoState.obstacles.forEach(obs => {
+                const oy = floorY - obs.h;
+                ctx.fillStyle = '#047857';
+                ctx.beginPath();
+                ctx.roundRect(obs.x + 6, oy, obs.w - 12, obs.h, 4);
+                ctx.roundRect(obs.x, oy + 10, 6, 12, 3);
+                ctx.roundRect(obs.x + obs.w - 6, oy + 7, 6, 13, 3);
+                ctx.fill();
+            });
+
+            const isInvincible = dinoState.invincibleRemainingMs > 0;
+            const blinkSkip = isInvincible && Math.floor(dinoState.invincibleRemainingMs / 110) % 2 === 0;
+
+            if (!blinkSkip) {
+                const dx = dinoState.x;
+                const dy = dinoState.y;
+                const bodyColor = dinoState.flashRemainingSec > 0
+                    ? '#e11d48'
+                    : (isInvincible ? '#0284c7' : '#1e293b');
+
+                if (isInvincible) {
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(14, 165, 233, 0.65)';
+                    ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.ellipse(dx + 19, dy + 22, 26, 28, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                ctx.fillStyle = bodyColor;
+                ctx.beginPath();
+                ctx.roundRect(dx + 14, dy, 24, 16, 4);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(dx + 20, dy + 4, 4, 4);
+                ctx.fillStyle = bodyColor;
+                ctx.beginPath();
+                ctx.roundRect(dx + 8, dy + 14, 20, 20, 4);
+                ctx.fill();
+                ctx.fillRect(dx, dy + 18, 10, 8);
+                ctx.fillRect(dx - 4, dy + 15, 6, 6);
+                ctx.fillRect(dx + 28, dy + 20, 6, 4);
+                const step = Math.floor(dinoState.legAnimTime) % 2;
+                if (dinoState.isJumping) {
+                    ctx.fillRect(dx + 11, dy + 34, 5, 10);
+                    ctx.fillRect(dx + 20, dy + 34, 5, 10);
+                } else if (step === 0) {
+                    ctx.fillRect(dx + 11, dy + 34, 5, 10);
+                    ctx.fillRect(dx + 20, dy + 34, 5, 6);
+                } else {
+                    ctx.fillRect(dx + 11, dy + 34, 5, 6);
+                    ctx.fillRect(dx + 20, dy + 34, 5, 10);
+                }
+            }
+        }
+
+        function openDinoQuestionModal() {
+            hasAnswered = false;
+            const currentData = activeQuestions[currentQuestionIndex];
+            const totalQuestions = activeQuestions.length;
+
+            document.getElementById('dinoStatusHint').innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-amber-600 animate-pulse"></span>
+                Pos Tantangan ${currentQuestionIndex + 1} dari ${totalQuestions} — Jawab soal di bawah untuk lanjut!
+            `;
+
+            document.getElementById('dinoModalNumber').textContent = currentQuestionIndex + 1;
+            document.getElementById('dinoQuestionCategory').textContent = currentData.category;
+            document.getElementById('dinoQuestionText').textContent = `${currentQuestionIndex + 1}. ${currentData.question}`;
+
+            document.getElementById('dinoFeedbackBox').classList.add('hidden');
+            document.getElementById('dinoContinueContainer').classList.add('hidden');
+
+            const container = document.getElementById('dinoOptionsContainer');
+            container.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            currentData.options.forEach((optionText, index) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.id = `dino-opt-btn-${index}`;
+                button.onclick = () => selectDinoAnswer(index);
+                button.className = `
+                    w-full text-left p-3.5 rounded-2xl border-2 border-slate-200/90 bg-white
+                    hover:border-amber-500 hover:bg-amber-50/40
+                    transition-all duration-200 flex items-start gap-3 group cursor-pointer
+                `;
+
+                button.innerHTML = `
+                    <span id="dino-opt-badge-${index}" class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 group-hover:bg-amber-500 group-hover:text-white font-display font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
+                        ${letters[index]}
+                    </span>
+                    <span class="text-xs sm:text-sm font-medium text-slate-700 group-hover:text-slate-900 pt-0.5 leading-snug">
+                        ${optionText}
+                    </span>
+                `;
+                container.appendChild(button);
+            });
+
+            document.getElementById('dinoQuestionModal').classList.remove('hidden');
+        }
+
+        function selectDinoAnswer(selectedIndex) {
+            if (hasAnswered) return;
+            hasAnswered = true;
+
+            const currentData = activeQuestions[currentQuestionIndex];
+            const correctIndex = currentData.correctIndex;
+            const isCorrect = selectedIndex === correctIndex;
+
+            if (isCorrect) {
+                score += 10;
+                playTone('correct');
+            } else {
+                dinoLives = Math.max(0, dinoLives - 1);
+                dinoState.flashRemainingSec = 0.35;
+                triggerDamageInvincibility(DINO_INVINCIBLE_MS);
+                playTone('wrong');
+            }
+
+            updateDinoHUD();
+
+            const canvas = document.getElementById('dinoCanvas');
+            if (canvas) {
+                drawDinoScene(canvas.getContext('2d'), canvas);
+            }
+
+            userAnswers.push({
+                questionNumber: currentQuestionIndex + 1,
+                question: currentData.question,
+                selectedOption: currentData.options[selectedIndex],
+                correctOption: currentData.options[correctIndex],
+                isCorrect: isCorrect
+            });
+
+            currentData.options.forEach((_, idx) => {
+                const btn = document.getElementById(`dino-opt-btn-${idx}`);
+                const badge = document.getElementById(`dino-opt-badge-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:border-amber-500', 'hover:bg-amber-50/40');
+                badge.classList.remove('group-hover:bg-amber-500', 'group-hover:text-white');
+
+                if (idx === correctIndex) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50/90');
+                    badge.classList.remove('bg-slate-100', 'text-slate-700');
+                    badge.classList.add('bg-emerald-600', 'text-white');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('border-rose-500', 'bg-rose-50/90');
+                    badge.classList.remove('bg-slate-100', 'text-slate-700');
+                    badge.classList.add('bg-rose-600', 'text-white');
+                } else {
+                    btn.classList.add('opacity-55');
+                }
+            });
+
+            const fbBox = document.getElementById('dinoFeedbackBox');
+            const fbIcon = document.getElementById('dinoFeedbackIcon');
+            const fbTitle = document.getElementById('dinoFeedbackTitle');
+            const fbExp = document.getElementById('dinoFeedbackExplanation');
+
+            fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+            fbIcon.classList.remove('bg-emerald-600', 'bg-rose-600', 'text-white');
+            fbTitle.classList.remove('text-emerald-800', 'text-rose-800');
+
+            const letters = ['A', 'B', 'C', 'D'];
+            if (isCorrect) {
+                fbBox.classList.add('bg-emerald-50', 'border-emerald-200');
+                fbIcon.classList.add('bg-emerald-600', 'text-white');
+                fbIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>`;
+                fbTitle.classList.add('text-emerald-800');
+                fbTitle.textContent = "Hebat! Jawaban Benar (+10 Poin)";
+            } else {
+                fbBox.classList.add('bg-rose-50', 'border-rose-200');
+                fbIcon.classList.add('bg-rose-600', 'text-white');
+                fbIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                fbTitle.classList.add('text-rose-800');
+                fbTitle.textContent = dinoLives > 0
+                    ? `Jawaban Salah! (-1 Nyawa • Kebal 3s Aktif • Sisa ${dinoLives} ❤️ • Kunci: ${letters[correctIndex]})`
+                    : `Jawaban Salah! (Nyawa Habis • Kunci: ${letters[correctIndex]})`;
+            }
+
+            fbExp.textContent = currentData.explanation;
+
+            const continueBtnText = document.getElementById('dinoContinueBtnText');
+            if (dinoLives <= 0) {
+                continueBtnText.textContent = "Nyawa Habis — Lihat Hasil";
+            } else if (currentQuestionIndex === activeQuestions.length - 1) {
+                continueBtnText.textContent = "Garis Finis & Lihat Hasil 🏆";
+            } else {
+                continueBtnText.textContent = "Lanjut Berlari 🦖";
+            }
+
+            document.getElementById('dinoContinueContainer').classList.remove('hidden');
+        }
+
+        function continueDinoRun() {
+            document.getElementById('dinoQuestionModal').classList.add('hidden');
+
+            if (dinoLives <= 0) {
+                finishDinoDueToNoLives();
+                return;
+            }
+
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex >= activeQuestions.length) {
+                stopDinoLoop();
+                showResults();
+                return;
+            }
+
+            updateDinoHUD();
+            dinoPausedForQuestion = false;
+            dinoState.nextCheckpointDist = dinoState.distance + DINO_CHECKPOINT_SPACING;
+            const canvas = document.getElementById('dinoCanvas');
+            const nextCactus = createFarCactus(canvas.width, DINO_CHECKPOINT_SPACING);
+            dinoState.obstacles = nextCactus ? [nextCactus] : [];
+
+            const hasShield = dinoState.invincibleRemainingMs > 0;
+            document.getElementById('dinoStatusHint').innerHTML = hasShield
+                ? `<span class="w-2 h-2 rounded-full bg-cyan-600 animate-ping"></span> Dino Kebal 3.0s! Melaju real-time menuju Pos Soal ${currentQuestionIndex + 1} / ${activeQuestions.length}...`
+                : `<span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span> Melaju real-time menuju Pos Soal ${currentQuestionIndex + 1} / ${activeQuestions.length}...`;
+
+            dinoLastTimestamp = performance.now();
+            dinoAnimFrame = requestAnimationFrame(updateDinoGame);
+        }
+
+        /* =========================================================
+           LOGIKA MODE PESAWAT SERANG (MUSUH MELEDAK SAAT BENAR, SALAH = MUSUH SERANG PESAWAT ANDA)
+        ========================================================= */
+        let planeAnimFrame = null;
+        let planeLastTimestamp = null;
+        let planeLives = 3;
+        let planeScheduledTimeouts = [];
+
+        let planeState = {
+            x: 115,
+            y: 98,
+            enemyX: 645,
+            enemyY: 98,
+            enemyAlive: true,
+            time: 0,
+            invincibleRemainingMs: 0,
+            playerExplosionSec: 0,
+            enemyExplosionSec: 0,
+            particles: [],
+            projectiles: []
+        };
+
+        function clearPlaneTimeouts() {
+            planeScheduledTimeouts.forEach(id => clearTimeout(id));
+            planeScheduledTimeouts = [];
+        }
+
+        function stopPlaneLoop() {
+            clearPlaneTimeouts();
+            if (planeAnimFrame) {
+                cancelAnimationFrame(planeAnimFrame);
+                planeAnimFrame = null;
+            }
+            planeLastTimestamp = null;
+        }
+
+        function updatePlaneInvincibleUI() {
+            const badge = document.getElementById('planeInvincibleBadge');
+            const timerEl = document.getElementById('planeInvincibleTimer');
+            if (planeState.invincibleRemainingMs > 0) {
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+                timerEl.textContent = `${(planeState.invincibleRemainingMs / 1000).toFixed(1)}s`;
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('flex');
+            }
+        }
+
+        function spawnPlaneExplosion(px, py, isPlayer = true) {
+            if (isPlayer) {
+                planeState.playerExplosionSec = 0.9;
+            } else {
+                planeState.enemyExplosionSec = 0.95;
+            }
+
+            for (let i = 0; i < 42; i++) {
+                const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.35;
+                const speed = 70 + Math.random() * 210;
+                planeState.particles.push({
+                    x: px,
+                    y: py,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    radius: 3 + Math.random() * 5.5,
+                    life: 0.6 + Math.random() * 0.45,
+                    maxLife: 1.05,
+                    color: i % 3 === 0 ? '#fde047' : (i % 2 === 0 ? '#f97316' : '#ef4444')
+                });
+            }
+        }
+
+        function launchFivePlayerAttacks() {
+            clearPlaneTimeouts();
+            for (let shot = 1; shot <= PLANE_ATTACK_SHOTS; shot++) {
+                const delayMs = (shot - 1) * 140;
+                const tId = setTimeout(() => {
+                    if (!planeState.enemyAlive && shot > 1) return;
+                    playTone('laser');
+                    const currentEnemyY = planeState.enemyY + Math.cos(planeState.time * 3.2) * 14;
+                    const offsetY = ((shot - 3) * 6);
+                    planeState.projectiles.push({
+                        from: 'player',
+                        x: planeState.x + 52,
+                        y: planeState.y + Math.sin(planeState.time * 4) * 6 + offsetY,
+                        vx: 680,
+                        targetY: currentEnemyY + offsetY * 0.4,
+                        hitTarget: false,
+                        isFinalKillShot: shot === PLANE_ATTACK_SHOTS
+                    });
+                }, delayMs);
+                planeScheduledTimeouts.push(tId);
+            }
+        }
+
+        function launchFiveEnemyAttacks() {
+            clearPlaneTimeouts();
+            for (let shot = 1; shot <= PLANE_ATTACK_SHOTS; shot++) {
+                const delayMs = (shot - 1) * 140;
+                const tId = setTimeout(() => {
+                    playTone('hit');
+                    const currentPlayerY = planeState.y + Math.sin(planeState.time * 4) * 6;
+                    const offsetY = ((shot - 3) * 6);
+                    planeState.projectiles.push({
+                        from: 'enemy',
+                        x: planeState.enemyX - 48,
+                        y: planeState.enemyY + Math.cos(planeState.time * 3.2) * 14 + offsetY,
+                        vx: -660,
+                        targetY: currentPlayerY + offsetY * 0.4,
+                        hitTarget: false,
+                        isFinalKillShot: shot === PLANE_ATTACK_SHOTS
+                    });
+                }, delayMs);
+                planeScheduledTimeouts.push(tId);
+            }
+        }
+
+        function startPlaneMode() {
+            showScreen('planeScreen');
+            planeLives = 3;
+            planeLastTimestamp = null;
+            clearPlaneTimeouts();
+            planeState = {
+                x: 115,
+                y: 98,
+                enemyX: 645,
+                enemyY: 98,
+                enemyAlive: true,
+                time: 0,
+                invincibleRemainingMs: 0,
+                playerExplosionSec: 0,
+                enemyExplosionSec: 0,
+                particles: [],
+                projectiles: []
+            };
+
+            updatePlaneHUD();
+            updatePlaneInvincibleUI();
+            loadPlaneQuestion();
+
+            stopPlaneLoop();
+            planeAnimFrame = requestAnimationFrame(updatePlaneGame);
+        }
+
+        function updatePlaneHUD() {
+            document.getElementById('planeLiveScore').textContent = score;
+            const misiNum = Math.min(currentQuestionIndex + 1, activeQuestions.length);
+            document.getElementById('planeQuestionCounter').textContent = `Misi ${misiNum} / ${activeQuestions.length}`;
+            const safeLives = Math.max(0, planeLives);
+            const icons = '✈️'.repeat(safeLives) + '💥'.repeat(Math.max(0, 3 - safeLives));
+            document.getElementById('planeLivesDisplay').textContent = icons;
+            document.getElementById('planeLivesNum').textContent = `(${safeLives})`;
+        }
+
+        function finishPlaneDueToNoLives() {
+            while (currentQuestionIndex < activeQuestions.length) {
+                const q = activeQuestions[currentQuestionIndex];
+                userAnswers.push({
+                    questionNumber: currentQuestionIndex + 1,
+                    question: q.question,
+                    selectedOption: "Nyawa Pesawat Habis (Terlewat)",
+                    correctOption: q.options[q.correctIndex],
+                    isCorrect: false
+                });
+                currentQuestionIndex++;
+            }
+            stopPlaneLoop();
+            showResults();
+        }
+
+        function updatePlaneGame(timestamp) {
+            const canvas = document.getElementById('planeCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            if (!planeLastTimestamp) planeLastTimestamp = timestamp;
+            const deltaMs = Math.min(100, Math.max(0, timestamp - planeLastTimestamp));
+            const dt = deltaMs / 1000;
+            planeLastTimestamp = timestamp;
+
+            planeState.time += dt;
+
+            if (planeState.invincibleRemainingMs > 0) {
+                planeState.invincibleRemainingMs = Math.max(0, planeState.invincibleRemainingMs - deltaMs);
+                updatePlaneInvincibleUI();
+            }
+
+            if (planeState.playerExplosionSec > 0) {
+                planeState.playerExplosionSec = Math.max(0, planeState.playerExplosionSec - dt);
+            }
+
+            if (planeState.enemyExplosionSec > 0) {
+                planeState.enemyExplosionSec = Math.max(0, planeState.enemyExplosionSec - dt);
+            }
+
+            const playerCurrentY = planeState.y + Math.sin(planeState.time * 4) * 6;
+            const enemyCurrentY = planeState.enemyY + Math.cos(planeState.time * 3.2) * 14;
+
+            planeState.projectiles.forEach(pr => {
+                pr.x += pr.vx * dt;
+                pr.y += (pr.targetY - pr.y) * Math.min(1, dt * 7);
+
+                if (pr.from === 'player' && !pr.hitTarget && pr.x >= planeState.enemyX - 28) {
+                    pr.hitTarget = true;
+                    if (pr.isFinalKillShot && planeState.enemyAlive) {
+                        planeState.enemyAlive = false;
+                        spawnPlaneExplosion(planeState.enemyX - 10, enemyCurrentY, false);
+                        playTone('explosion');
+                    } else {
+                        for (let k = 0; k < 7; k++) {
+                            const a = (Math.PI * 2 * k) / 7;
+                            planeState.particles.push({
+                                x: planeState.enemyX - 18,
+                                y: pr.y,
+                                vx: Math.cos(a) * 95,
+                                vy: Math.sin(a) * 95,
+                                radius: 2.5,
+                                life: 0.25,
+                                maxLife: 0.25,
+                                color: '#fde047'
+                            });
+                        }
+                    }
+                } else if (pr.from === 'enemy' && !pr.hitTarget && pr.x <= planeState.x + 36) {
+                    pr.hitTarget = true;
+                    if (pr.isFinalKillShot) {
+                        planeLives = Math.max(0, planeLives - 1);
+                        planeState.invincibleRemainingMs = PLANE_INVINCIBLE_MS;
+                        updatePlaneInvincibleUI();
+                        updatePlaneHUD();
+                        spawnPlaneExplosion(planeState.x + 20, playerCurrentY, true);
+                        playTone('explosion');
+                    } else {
+                        for (let k = 0; k < 7; k++) {
+                            const a = (Math.PI * 2 * k) / 7;
+                            planeState.particles.push({
+                                x: planeState.x + 24,
+                                y: pr.y,
+                                vx: Math.cos(a) * 95,
+                                vy: Math.sin(a) * 95,
+                                radius: 2.5,
+                                life: 0.25,
+                                maxLife: 0.25,
+                                color: '#fb7185'
+                            });
+                        }
+                    }
+                }
+            });
+
+            planeState.projectiles = planeState.projectiles.filter(
+                pr => !pr.hitTarget && pr.x > -50 && pr.x < canvas.width + 50
+            );
+
+            planeState.particles.forEach(p => {
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.vy += 120 * dt;
+                p.life -= dt;
+            });
+            planeState.particles = planeState.particles.filter(p => p.life > 0);
+
+            drawPlaneScene(ctx, canvas);
+            planeAnimFrame = requestAnimationFrame(updatePlaneGame);
+        }
+
+        function drawPlaneScene(ctx, canvas) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+            for (let i = 0; i < 18; i++) {
+                const sx = ((i * 97 - planeState.time * (25 + (i % 4) * 12)) % canvas.width + canvas.width) % canvas.width;
+                const sy = 16 + ((i * 37) % 140);
+                ctx.fillRect(sx, sy, i % 3 === 0 ? 3 : 2, i % 3 === 0 ? 3 : 2);
+            }
+
+            ctx.strokeStyle = 'rgba(125, 211, 252, 0.22)';
+            ctx.lineWidth = 1.5;
+            for (let i = 0; i < 5; i++) {
+                const lx = ((i * 190 - planeState.time * 420) % canvas.width + canvas.width) % canvas.width;
+                const ly = 32 + i * 33;
+                ctx.beginPath();
+                ctx.moveTo(lx, ly);
+                ctx.lineTo(lx + 45, ly);
+                ctx.stroke();
+            }
+
+            planeState.projectiles.forEach(pr => {
+                if (pr.from === 'player') {
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.beginPath();
+                    ctx.roundRect(pr.x, pr.y - 3, 20, 6, 3);
+                    ctx.fill();
+                    ctx.fillStyle = '#fef08a';
+                    ctx.fillRect(pr.x + 13, pr.y - 1.5, 7, 3);
+                } else {
+                    ctx.fillStyle = '#f43f5e';
+                    ctx.beginPath();
+                    ctx.roundRect(pr.x - 20, pr.y - 3, 20, 6, 3);
+                    ctx.fill();
+                    ctx.fillStyle = '#fde047';
+                    ctx.fillRect(pr.x - 20, pr.y - 1.5, 7, 3);
+                }
+            });
+
+            const py = planeState.y + Math.sin(planeState.time * 4) * 6;
+            const px = planeState.x;
+            const isInvincible = planeState.invincibleRemainingMs > 0;
+            const blinkSkip = isInvincible && Math.floor(planeState.invincibleRemainingMs / 100) % 2 === 0;
+
+            if (!blinkSkip) {
+                ctx.save();
+                ctx.translate(px, py);
+
+                if (isInvincible) {
+                    ctx.strokeStyle = 'rgba(34, 211, 238, 0.9)';
+                    ctx.fillStyle = 'rgba(34, 211, 238, 0.18)';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.ellipse(22, 0, 50, 30, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+
+                const flameLen = 12 + Math.sin(planeState.time * 35) * 6;
+                ctx.fillStyle = '#f97316';
+                ctx.beginPath();
+                ctx.moveTo(-22, -5);
+                ctx.lineTo(-22 - flameLen, 0);
+                ctx.lineTo(-22, 5);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = isInvincible ? '#38bdf8' : '#e2e8f0';
+                ctx.beginPath();
+                ctx.moveTo(46, 0);
+                ctx.lineTo(6, -11);
+                ctx.lineTo(-22, -10);
+                ctx.lineTo(-16, 0);
+                ctx.lineTo(-22, 10);
+                ctx.lineTo(6, 11);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = isInvincible ? '#0284c7' : '#0ea5e9';
+                ctx.beginPath();
+                ctx.moveTo(14, -6);
+                ctx.lineTo(-10, -24);
+                ctx.lineTo(-18, -24);
+                ctx.lineTo(-6, -6);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(14, 6);
+                ctx.lineTo(-10, 24);
+                ctx.lineTo(-18, 24);
+                ctx.lineTo(-6, 6);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.ellipse(18, -1, 10, 4.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#7dd3fc';
+                ctx.font = 'bold 10px sans-serif';
+                ctx.fillText('ANDA', -14, -28);
+
+                ctx.restore();
+            }
+
+            const ey = planeState.enemyY + Math.cos(planeState.time * 3.2) * 14;
+            const ex = planeState.enemyX;
+
+            if (planeState.enemyAlive) {
+                ctx.save();
+                ctx.translate(ex, ey);
+                ctx.scale(-1, 1);
+
+                const eFlameLen = 12 + Math.cos(planeState.time * 35) * 6;
+                ctx.fillStyle = '#fb7185';
+                ctx.beginPath();
+                ctx.moveTo(-22, -5);
+                ctx.lineTo(-22 - eFlameLen, 0);
+                ctx.lineTo(-22, 5);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#991b1b';
+                ctx.beginPath();
+                ctx.moveTo(46, 0);
+                ctx.lineTo(6, -11);
+                ctx.lineTo(-22, -10);
+                ctx.lineTo(-16, 0);
+                ctx.lineTo(-22, 10);
+                ctx.lineTo(6, 11);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.moveTo(14, -6);
+                ctx.lineTo(-10, -24);
+                ctx.lineTo(-18, -24);
+                ctx.lineTo(-6, -6);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(14, 6);
+                ctx.lineTo(-10, 24);
+                ctx.lineTo(-18, 24);
+                ctx.lineTo(-6, 6);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.ellipse(18, -1, 10, 4.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.scale(-1, 1);
+                ctx.fillStyle = '#fda4af';
+                ctx.font = 'bold 10px sans-serif';
+                ctx.fillText('MUSUH', -18, -28);
+
+                ctx.restore();
+            }
+
+            planeState.particles.forEach(p => {
+                const alpha = Math.max(0, p.life / p.maxLife);
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            if (planeState.playerExplosionSec > 0) {
+                ctx.save();
+                ctx.fillStyle = `rgba(251, 146, 60, ${Math.min(0.4, planeState.playerExplosionSec * 0.45)})`;
+                ctx.beginPath();
+                ctx.arc(px + 20, py, 42 * (1.2 - planeState.playerExplosionSec), 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            if (planeState.enemyExplosionSec > 0) {
+                ctx.save();
+                ctx.fillStyle = `rgba(250, 204, 21, ${Math.min(0.4, planeState.enemyExplosionSec * 0.45)})`;
+                ctx.beginPath();
+                ctx.arc(ex - 15, ey, 44 * (1.2 - planeState.enemyExplosionSec), 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function loadPlaneQuestion() {
+            hasAnswered = false;
+            planeState.enemyAlive = true;
+
+            const currentData = activeQuestions[currentQuestionIndex];
+            const totalQuestions = activeQuestions.length;
+
+            updatePlaneHUD();
+            document.getElementById('planeModalNumber').textContent = currentQuestionIndex + 1;
+            document.getElementById('planeQuestionCategory').textContent = currentData.category;
+            document.getElementById('planeQuestionText').textContent = `${currentQuestionIndex + 1}. ${currentData.question}`;
+
+            document.getElementById('planeFeedbackBox').classList.add('hidden');
+            document.getElementById('planeContinueContainer').classList.add('hidden');
+
+            const hasShield = planeState.invincibleRemainingMs > 0;
+            document.getElementById('planeStatusHint').innerHTML = hasShield
+                ? `<span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span> Pesawat Kebal 3.0s aktif! Pesawat musuh muncul kembali di Misi ${currentQuestionIndex + 1}/${totalQuestions}.`
+                : `<span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span> Pesawat musuh muncul di Misi ${currentQuestionIndex + 1}/${totalQuestions} — jawab untuk menyerang musuh!`;
+
+            const container = document.getElementById('planeOptionsContainer');
+            container.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            currentData.options.forEach((optionText, index) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.id = `plane-opt-btn-${index}`;
+                button.onclick = () => selectPlaneAnswer(index);
+                button.className = `
+                    w-full text-left p-3.5 rounded-2xl border-2 border-slate-200/90 bg-white
+                    hover:border-sky-500 hover:bg-sky-50/40
+                    transition-all duration-200 flex items-start gap-3 group cursor-pointer
+                `;
+
+                button.innerHTML = `
+                    <span id="plane-opt-badge-${index}" class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 group-hover:bg-sky-600 group-hover:text-white font-display font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
+                        ${letters[index]}
+                    </span>
+                    <span class="text-xs sm:text-sm font-medium text-slate-700 group-hover:text-slate-900 pt-0.5 leading-snug">
+                        ${optionText}
+                    </span>
+                `;
+                container.appendChild(button);
+            });
+        }
+
+        function selectPlaneAnswer(selectedIndex) {
+            if (hasAnswered) return;
+            hasAnswered = true;
+
+            const currentData = activeQuestions[currentQuestionIndex];
+            const correctIndex = currentData.correctIndex;
+            const isCorrect = selectedIndex === correctIndex;
+
+            if (isCorrect) {
+                score += 10;
+                launchFivePlayerAttacks();
+                playTone('correct');
+            } else {
+                launchFiveEnemyAttacks();
+            }
+
+            updatePlaneHUD();
+
+            userAnswers.push({
+                questionNumber: currentQuestionIndex + 1,
+                question: currentData.question,
+                selectedOption: currentData.options[selectedIndex],
+                correctOption: currentData.options[correctIndex],
+                isCorrect: isCorrect
+            });
+
+            currentData.options.forEach((_, idx) => {
+                const btn = document.getElementById(`plane-opt-btn-${idx}`);
+                const badge = document.getElementById(`plane-opt-badge-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:border-sky-500', 'hover:bg-sky-50/40');
+                badge.classList.remove('group-hover:bg-sky-600', 'group-hover:text-white');
+
+                if (idx === correctIndex) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50/90');
+                    badge.classList.remove('bg-slate-100', 'text-slate-700');
+                    badge.classList.add('bg-emerald-600', 'text-white');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('border-rose-500', 'bg-rose-50/90');
+                    badge.classList.remove('bg-slate-100', 'text-slate-700');
+                    badge.classList.add('bg-rose-600', 'text-white');
+                } else {
+                    btn.classList.add('opacity-55');
+                }
+            });
+
+            const fbBox = document.getElementById('planeFeedbackBox');
+            const fbIcon = document.getElementById('planeFeedbackIcon');
+            const fbTitle = document.getElementById('planeFeedbackTitle');
+            const fbExp = document.getElementById('planeFeedbackExplanation');
+
+            fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+            fbIcon.classList.remove('bg-emerald-600', 'bg-rose-600', 'text-white');
+            fbTitle.classList.remove('text-emerald-800', 'text-rose-800');
+
+            const letters = ['A', 'B', 'C', 'D'];
+            if (isCorrect) {
+                fbBox.classList.add('bg-emerald-50', 'border-emerald-200');
+                fbIcon.classList.add('bg-emerald-600', 'text-white');
+                fbIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>`;
+                fbTitle.classList.add('text-emerald-800');
+                fbTitle.textContent = "Jawaban Benar! Menyerang  — Pesawat Musuh Meledak! (+10 Poin)";
+                document.getElementById('planeStatusHint').innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    Serangan mengenai pesawat musuh hingga meledak! Muncul lagi di soal berikutnya.
+                `;
+            } else {
+                const nextLives = Math.max(0, planeLives - 1);
+                fbBox.classList.add('bg-rose-50', 'border-rose-200');
+                fbIcon.classList.add('bg-rose-600', 'text-white');
+                fbIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                fbTitle.classList.add('text-rose-800');
+                fbTitle.textContent = nextLives > 0
+                    ? `Jawaban Salah! Pesawat Musuh akan Menyerang Pesawat Anda (-1 Nyawa • Kebal 3s • Sisa ${nextLives} ✈️ • Kunci: ${letters[correctIndex]})`
+                    : `Jawaban Salah! Pesawat Musuh akan Menyerang Pesawat Anda (Nyawa Habis • Kunci: ${letters[correctIndex]})`;
+                document.getElementById('planeStatusHint').innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                    Pesawat musuh menyerang pesawat Anda! -1 Nyawa & kebal 3.0s aktif!
+                `;
+            }
+
+            fbExp.textContent = currentData.explanation;
+
+            const continueBtnText = document.getElementById('planeContinueBtnText');
+            const predictedLivesAfterHit = isCorrect ? planeLives : Math.max(0, planeLives - 1);
+            if (predictedLivesAfterHit <= 0) {
+                continueBtnText.textContent = "Nyawa Habis — Lihat Hasil";
+            } else if (currentQuestionIndex === activeQuestions.length - 1) {
+                continueBtnText.textContent = "Selesaikan Misi & Lihat Hasil 🏆";
+            } else {
+                continueBtnText.textContent = "Lanjutkan ✈️";
+            }
+
+            document.getElementById('planeContinueContainer').classList.remove('hidden');
+        }
+
+        function continuePlaneMission() {
+            if (planeLives <= 0) {
+                finishPlaneDueToNoLives();
+                return;
+            }
+
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex >= activeQuestions.length) {
+                stopPlaneLoop();
+                showResults();
+                return;
+            }
+
+            loadPlaneQuestion();
+        }
+
+        /* =========================================================
+           LAYAR HASIL AKHIR (UNTUK MODE KUIS, DINO & PESAWAT SERANG)
+        ========================================================= */
+        function showResults() {
+            stopAllTimers();
+            showScreen('resultScreen');
+            playTone('finish');
+
+            const isDino = selectedGameMode === 'dino';
+            const isPlane = selectedGameMode === 'plane';
+
+            if (isDino) {
+                document.getElementById('resultModeBadge').textContent = `Hasil Evaluasi • Mode Dino (Sisa Nyawa: ${dinoLives}/3)`;
+                document.getElementById('resultHeadingTitle').textContent = dinoLives > 0
+                    ? "Petualangan Dino Selesai! 🦖"
+                    : "Nyawa Dino Habis! 💔";
+            } else if (isPlane) {
+                document.getElementById('resultModeBadge').textContent = `Hasil Evaluasi • Mode Pesawat Serang (Sisa Nyawa: ${planeLives}/3)`;
+                document.getElementById('resultHeadingTitle').textContent = planeLives > 0
+                    ? "Misi Pesawat Serang Selesai! ✈️"
+                    : "Pesawat Jatuh — Nyawa Habis! 💥";
+            } else {
+                document.getElementById('resultModeBadge').textContent = "Hasil Evaluasi • Mode Kuis";
+                document.getElementById('resultHeadingTitle').textContent = "Kuis Selesai!";
+            }
+
+            const totalQuestions = activeQuestions.length;
+            const correctCount = score / 10;
+            const wrongCount = totalQuestions - correctCount;
+
+            document.getElementById('correctCountDisplay').textContent = `${correctCount} Soal`;
+            document.getElementById('wrongCountDisplay').textContent = `${wrongCount} Soal`;
+
+            const scoreDisplayEl = document.getElementById('finalScoreDisplay');
+            let animatedScore = 0;
+            const stepTime = score > 0 ? Math.max(20, Math.floor(800 / score)) : 20;
+
+            const scoreCounterTimer = setInterval(() => {
+                if (animatedScore >= score) {
+                    scoreDisplayEl.textContent = score;
+                    clearInterval(scoreCounterTimer);
+                } else {
+                    animatedScore += 2;
+                    if (animatedScore > score) animatedScore = score;
+                    scoreDisplayEl.textContent = animatedScore;
+                }
+            }, stepTime);
+
+            const circumference = 326.73;
+            const offset = circumference - (score / 100) * circumference;
+            const ringCircle = document.getElementById('scoreRingCircle');
+            ringCircle.style.strokeDashoffset = circumference;
+            setTimeout(() => {
+                ringCircle.style.strokeDashoffset = offset;
+            }, 150);
+
+            const badgeEl = document.getElementById('predicateBadge');
+            const messageEl = document.getElementById('predicateMessage');
+
+            if (score >= 80) {
+                badgeEl.className = "inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-amber-400 text-slate-900 font-display font-bold text-sm sm:text-base shadow-lg";
+                badgeEl.innerHTML = `<span>🏆</span> <span>Duta Moderasi & Bijak Digital</span>`;
+                messageEl.textContent = "Luar biasa! Pemahaman Anda tentang toleransi, literasi digital, dan kerukunan umat beragama sangat matang.";
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 80,
+                        spread: 70,
+                        origin: { y: 0.6 },
+                        colors: ['#10b981', '#fbbf24', '#059669', '#ffffff']
+                    });
+                }
+            } else if (score >= 60) {
+                badgeEl.className = "inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-emerald-100 text-emerald-900 font-display font-bold text-sm sm:text-base shadow-md";
+                badgeEl.innerHTML = `<span>🌟</span> <span>Moderat & Cukup Bijak</span>`;
+                messageEl.textContent = "Bagus! Anda sudah memiliki dasar pemahaman moderasi beragama yang baik di era digital.";
+            } else {
+                badgeEl.className = "inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/95 text-slate-800 font-display font-bold text-sm sm:text-base shadow-md";
+                badgeEl.innerHTML = `<span>📚</span> <span>Terus Belajar & Bertumbuh</span>`;
+                messageEl.textContent = "Jangan berkecil hati! Pelajari kembali materi ringkas moderasi beragama dan coba sekali lagi.";
+            }
+
+            const reviewList = document.getElementById('reviewList');
+            reviewList.innerHTML = '';
+
+            userAnswers.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = `p-3.5 rounded-xl border text-xs sm:text-sm ${
+                    item.isCorrect ? 'bg-emerald-50/50 border-emerald-200/80' : 'bg-rose-50/50 border-rose-200/80'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-1">
+                        <span class="font-semibold text-slate-800">${item.questionNumber}. ${item.question}</span>
+                        <span class="shrink-0 font-display font-bold px-2 py-0.5 rounded-md text-[11px] ${
+                            item.isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                        }">${item.isCorrect ? '+10 Poin' : '0 Poin'}</span>
+                    </div>
+                    <div class="text-xs space-y-0.5 mt-1.5">
+                        <p class="${item.isCorrect ? 'text-emerald-700 font-medium' : 'text-rose-700 font-medium'}">Jawaban Anda: ${item.selectedOption}</p>
+                        ${!item.isCorrect ? `<p class="text-emerald-700 font-semibold">Kunci Jawaban: ${item.correctOption}</p>` : ''}
+                    </div>
+                `;
+                reviewList.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
